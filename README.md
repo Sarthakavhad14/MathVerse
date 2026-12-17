@@ -99,11 +99,6 @@ Then double-click **`index.html`** (or open it in Chrome / Edge / Firefox). No i
 
 ---
 
-## 📸 Screenshots
-
-_Add screenshots here_
-
-<!-- ![Set operations](screenshots/sets.png) -->
 
 ---
 
@@ -111,7 +106,7 @@ _Add screenshots here_
 
 Built as a **Discrete Mathematics** course project, Department of CSE (AI & ML), Vishwakarma Institute of Technology, Pune.
 
-- **Sarthak Avhad**: _your role, e.g. built all four unit pages and their engines_
+- **Sarthak Avhad**: 
 
 ---
 
