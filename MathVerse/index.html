@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MathVerse — Interactive Discrete Mathematics Learning Engine</title>
+  <meta name="description" content="MathVerse — An interactive discrete mathematics learning tool and visualizer for Set Theory & Logic, Relations & Functions, Counting Principles, and Modular Arithmetic.">
+  
+  <!-- Fonts: Inter for clean headings/body, JetBrains Mono for developer monospace aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar" id="top">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <svg class="brand-logo" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="11" cy="14" r="7.5" stroke="#ededef" stroke-width="1.5" stroke-opacity="0.85" />
+          <circle cx="17" cy="14" r="7.5" stroke="#8b7cf6" stroke-width="1.5" />
+          <path d="M14,7.13 A7.5,7.5 0 0,1 14,20.87 A7.5,7.5 0 0,1 14,7.13 Z" fill="#8b7cf6" fill-opacity="0.3" stroke="#8b7cf6" stroke-width="1" />
+        </svg>
+        <span class="brand-bracket">{</span>
+        <span class="brand-math">Math</span><span class="brand-verse">Verse</span>
+        <span class="brand-bracket">}</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#modules" class="nav-link">Modules</a>
+        <a href="#demo" class="nav-link">Demo</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+      </nav>
+
+      <a href="#demo" class="btn btn-ghost btn-sm nav-cta">Launch REPL</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero-section">
+      <div class="container hero-container">
+        <div class="badge-pill">
+          <span class="status-dot"></span>
+          <span>MathVerse · Discrete Mathematics CP · 2026</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span class="title-math">Math</span><span class="title-verse">Verse</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          An interactive tool to visualize Set Theory &amp; Logic, Relations &amp; Functions, Counting Principles, and Modular Arithmetic directly in the browser — no paper, no hand-drawn diagrams.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#demo" class="btn btn-primary">Try Live Demo</a>
+          <a href="#modules" class="btn btn-ghost">View Modules</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODULES SECTION ==================== -->
+    <section class="modules-section" id="modules">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// SYLLABUS CORES</span>
+          <h2 class="section-title">Foundational Modules</h2>
+          <p class="section-desc">Designed to cover core discrete mathematical structures through dynamic computation and verified proofs.</p>
+        </div>
+
+        <div class="modules-grid">
+          <!-- Card 1: Set Theory -->
+          <div class="module-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="9" cy="12" r="6" />
+                  <circle cx="15" cy="12" r="6" />
+                </svg>
+              </div>
+              <span class="card-tag">11 Visual Topics</span>
+            </div>
+            <h3 class="card-title">Set Theory &amp; Logic</h3>
+            <p class="card-desc">
+              Live Venn diagrams, animated Inclusion–Exclusion, power-set lattice, countability and Cantor's diagonal argument, truth tables and circuits, quantifiers, proof methods, and induction dominoes.
+            </p>
+            <div class="card-footer">
+              <a href="set-theory.html" class="card-action-btn">Open Unit 1 →</a>
+            </div>
+          </div>
+
+          <!-- Card 2: Relations & Functions -->
+          <div class="module-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 12h16M14 6l6 6-6 6" />
+                  <circle cx="4" cy="12" r="2" fill="currentColor" />
+                </svg>
+              </div>
+              <span class="card-tag">9 Visual Topics</span>
+            </div>
+            <h3 class="card-title">Relations &amp; Functions</h3>
+            <p class="card-desc">
+              Live relation digraphs, closures and an animated Warshall's algorithm, equivalence classes, a Hasse diagram builder, lattice meet and join, function arrow diagrams, composition, and the pigeonhole principle.
+            </p>
+            <div class="card-footer">
+              <a href="relations.html" class="card-action-btn">Open Unit 2 →</a>
+            </div>
+          </div>
+
+          <!-- Card 3: Counting Principles -->
+          <div class="module-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 20h16M12 4v16M4 8l8-4 8 4" />
+                </svg>
+              </div>
+              <span class="card-tag">9 Visual Topics</span>
+            </div>
+            <h3 class="card-title">Counting Principles</h3>
+            <p class="card-desc">
+              Decision trees, permutations vs combinations, Pascal identities, stars and bars, drag-and-drop pigeonhole, a survey Venn solver, primes and Euler φ sieves, derangements, and Ramsey/Turán graphs.
+            </p>
+            <div class="card-footer">
+              <a href="counting.html" class="card-action-btn">Open Unit 3 →</a>
+            </div>
+          </div>
+
+          <!-- Card 4: Modular Arithmetic -->
+          <div class="module-card">
+            <div class="card-header">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="8" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+              </div>
+              <span class="card-tag">9 Visual Topics</span>
+            </div>
+            <h3 class="card-title">Modular Arithmetic</h3>
+            <p class="card-desc">
+              Division algorithm, factor trees, Euclid with square tiling, Extended Euclid back-substitution, a modular clock, inverse tables, the Chinese Remainder grid, Fermat and Euler, and an RSA demo.
+            </p>
+            <div class="card-footer">
+              <a href="modular.html" class="card-action-btn">Open Unit 4 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LIVE DEMO SECTION ==================== -->
+    <section class="demo-section" id="demo">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// LIVE DEMO</span>
+          <h2 class="section-title">Try It Yourself</h2>
+          <p class="section-desc">Interactive evaluation environment running discrete mathematics algorithms directly in your browser.</p>
+        </div>
+
+        <!-- Terminal Window Mockup -->
+        <div class="terminal-window">
+          <!-- Terminal Title Bar -->
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">
+              <span class="terminal-filename">mathverse.js</span>
+              <span class="terminal-state">— running</span>
+            </div>
+            <div class="terminal-status">
+              <span class="status-indicator"></span>
+              <span class="status-label">READY</span>
+            </div>
+          </div>
+
+          <!-- Terminal Navigation Tabs -->
+          <div class="terminal-tabs" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" id="tab-btn-set" aria-selected="true" aria-controls="tab-set-theory" onclick="switchDemoTab('set-theory')">
+              <span class="tab-index">01.</span> Set Theory
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-relations" aria-selected="false" aria-controls="tab-relations" onclick="switchDemoTab('relations')">
+              <span class="tab-index">02.</span> Relations & Functions
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-btn-counting" aria-selected="false" aria-controls="tab-counting" onclick="switchDemoTab('counting')">
+              <span class="tab-index">03.</span> Counting Principles
+            </button>
+          </div>
+
+          <!-- Terminal Workspace Body -->
+          <div class="terminal-body">
+
+            <!-- ================= TAB 1: SET THEORY ================= -->
+            <div class="tab-pane active" id="tab-set-theory" role="tabpanel">
+              <div class="tool-layout">
+                <!-- Controls Column -->
+                <div class="tool-controls">
+                  <div class="control-header">
+                    <span class="control-subtitle">// INPUT SETS</span>
+                    <div class="preset-links">
+                      <span>Presets:</span>
+                      <button type="button" class="preset-btn" onclick="loadSetPreset('basic')">Standard</button>
+                      <button type="button" class="preset-btn" onclick="loadSetPreset('disjoint')">Disjoint</button>
+                      <button type="button" class="preset-btn" onclick="loadSetPreset('subset')">A ⊆ B</button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-set-a" class="field-label">
+                      <span>Set A</span>
+                      <span class="field-meta" id="cardinality-a">|A| = 4</span>
+                    </label>
+                    <input type="text" id="input-set-a" class="terminal-input" value="1, 2, 3, 4" placeholder="e.g. 1, 2, 3, 4" autocomplete="off" spellcheck="false">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-set-b" class="field-label">
+                      <span>Set B</span>
+                      <span class="field-meta" id="cardinality-b">|B| = 4</span>
+                    </label>
+                    <input type="text" id="input-set-b" class="terminal-input" value="3, 4, 5, 6" placeholder="e.g. 3, 4, 5, 6" autocomplete="off" spellcheck="false">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-set-u" class="field-label">
+                      <span>Universal Set U</span>
+                      <span class="field-meta" id="cardinality-u">|U| = 8</span>
+                    </label>
+                    <input type="text" id="input-set-u" class="terminal-input" value="1, 2, 3, 4, 5, 6, 7, 8" placeholder="e.g. 1, 2, 3, 4, 5, 6, 7, 8" autocomplete="off" spellcheck="false">
+                  </div>
+
+                  <div class="operation-group">
+                    <span class="control-subtitle">// OPERATIONS</span>
+                    <div class="operation-buttons">
+                      <button type="button" class="op-btn active" data-op="union" onclick="computeSetOp('union')">Union (A ∪ B)</button>
+                      <button type="button" class="op-btn" data-op="intersection" onclick="computeSetOp('intersection')">Intersection (A ∩ B)</button>
+                      <button type="button" class="op-btn" data-op="diff-a-b" onclick="computeSetOp('diff-a-b')">Diff (A \ B)</button>
+                      <button type="button" class="op-btn" data-op="diff-b-a" onclick="computeSetOp('diff-b-a')">Diff (B \ A)</button>
+                      <button type="button" class="op-btn" data-op="sym-diff" onclick="computeSetOp('sym-diff')">Sym Diff (A Δ B)</button>
+                      <button type="button" class="op-btn" data-op="comp-a" onclick="computeSetOp('comp-a')">Comp (A')</button>
+                      <button type="button" class="op-btn" data-op="cartesian" onclick="computeSetOp('cartesian')">Cartesian (A × B)</button>
+                      <button type="button" class="op-btn" data-op="powerset-a" onclick="computeSetOp('powerset-a')">Power Set 𝒫(A)</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Visualizer & Output Column -->
+                <div class="tool-preview">
+                  <!-- SVG Venn Diagram -->
+                  <div class="venn-wrapper">
+                    <div class="venn-header">
+                      <span class="venn-tag">// DYNAMIC VENN DIAGRAM</span>
+                      <span class="venn-highlight-name" id="venn-highlight-label">Region: A ∪ B</span>
+                    </div>
+
+                    <div class="venn-svg-container">
+                      <svg id="venn-svg" viewBox="0 0 400 240" class="venn-svg" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <!-- Mask for Only A: show Circle A, hide Circle B -->
+                          <mask id="mask-only-a">
+                            <rect x="0" y="0" width="400" height="240" fill="#ffffff" />
+                            <circle cx="245" cy="120" r="75" fill="#000000" />
+                          </mask>
+
+                          <!-- ClipPath for Intersection: Circle A clipped to Circle B -->
+                          <clipPath id="clip-inter">
+                            <circle cx="245" cy="120" r="75" />
+                          </clipPath>
+
+                          <!-- Mask for Only B: show Circle B, hide Circle A -->
+                          <mask id="mask-only-b">
+                            <rect x="0" y="0" width="400" height="240" fill="#ffffff" />
+                            <circle cx="155" cy="120" r="75" fill="#000000" />
+                          </mask>
+
+                          <!-- Mask for Outside U: show rect U, hide Circle A and Circle B -->
+                          <mask id="mask-outside">
+                            <rect x="0" y="0" width="400" height="240" fill="#ffffff" />
+                            <circle cx="155" cy="120" r="75" fill="#000000" />
+                            <circle cx="245" cy="120" r="75" fill="#000000" />
+                          </mask>
+                        </defs>
+
+                        <!-- Universal Box -->
+                        <rect id="venn-rect-u" x="10" y="10" width="380" height="220" rx="8" class="venn-universal" />
+                        <text x="25" y="32" class="venn-text-u">U</text>
+
+                        <!-- Region: Outside (U \ (A ∪ B)) -->
+                        <rect id="venn-region-outside" x="10" y="10" width="380" height="220" rx="8" mask="url(#mask-outside)" class="venn-region-subtle" />
+
+                        <!-- Base Circles (dim background) -->
+                        <circle cx="155" cy="120" r="75" class="venn-circle-base" />
+                        <circle cx="245" cy="120" r="75" class="venn-circle-base" />
+
+                        <!-- Region: Circle A Only (A \ B) -->
+                        <circle id="venn-region-only-a" cx="155" cy="120" r="75" mask="url(#mask-only-a)" class="venn-region" />
+
+                        <!-- Region: Intersection (A ∩ B) -->
+                        <circle id="venn-region-inter" cx="155" cy="120" r="75" clip-path="url(#clip-inter)" class="venn-region" />
+
+                        <!-- Region: Circle B Only (B \ A) -->
+                        <circle id="venn-region-only-b" cx="245" cy="120" r="75" mask="url(#mask-only-b)" class="venn-region" />
+
+                        <!-- Circle Outlines for crisp boundary rendering -->
+                        <circle cx="155" cy="120" r="75" class="venn-outline" />
+                        <circle cx="245" cy="120" r="75" class="venn-outline" />
+
+                        <!-- Labels -->
+                        <text x="115" y="65" class="venn-label">Set A</text>
+                        <text x="285" y="65" class="venn-label">Set B</text>
+
+                        <!-- Real-time Count Badges -->
+                        <text id="badge-only-a" x="125" y="125" class="venn-count">2</text>
+                        <text id="badge-inter" x="200" y="125" class="venn-count">2</text>
+                        <text id="badge-only-b" x="275" y="125" class="venn-count">2</text>
+                        <text id="badge-outside" x="355" y="215" class="venn-count-u">2</text>
+
+                        <!-- Actual elements inside each region -->
+                        <text id="elems-only-a" x="125" y="143" class="venn-elems"></text>
+                        <text id="elems-inter" x="200" y="143" class="venn-elems"></text>
+                        <text id="elems-only-b" x="275" y="143" class="venn-elems"></text>
+                      </svg>
+                    </div>
+
+                    <div class="venn-legend">
+                      <div class="legend-item"><span class="legend-dot dot-a"></span> A \ B: <code id="legend-val-a">{1, 2}</code></div>
+                      <div class="legend-item"><span class="legend-dot dot-inter"></span> A ∩ B: <code id="legend-val-inter">{3, 4}</code></div>
+                      <div class="legend-item"><span class="legend-dot dot-b"></span> B \ A: <code id="legend-val-b">{5, 6}</code></div>
+                      <div class="legend-item"><span class="legend-dot dot-u"></span> U outside: <code id="legend-val-u">{7, 8}</code></div>
+                    </div>
+                  </div>
+
+                  <!-- Terminal Styled Result Output -->
+                  <div class="console-output">
+                    <div class="console-header">
+                      <span class="console-title">// CONSOLE OUTPUT</span>
+                      <span class="console-badge" id="set-op-badge">A ∪ B</span>
+                    </div>
+                    <div class="console-content">
+                      <div class="console-row">
+                        <span class="c-key">Operation:</span>
+                        <span class="c-val text-accent" id="set-output-formula">A ∪ B = { x | x ∈ A ∨ x ∈ B }</span>
+                      </div>
+                      <div class="console-row">
+                        <span class="c-key">Result Set:</span>
+                        <span class="c-val c-highlight" id="set-output-result">{ 1, 2, 3, 4, 5, 6 }</span>
+                      </div>
+                      <div class="console-row">
+                        <span class="c-key">Cardinality:</span>
+                        <span class="c-val" id="set-output-cardinality">|A ∪ B| = 6</span>
+                      </div>
+                      <div class="console-row">
+                        <span class="c-key">Law / Note:</span>
+                        <span class="c-val text-muted" id="set-output-note">|A ∪ B| = |A| + |B| - |A ∩ B| = 4 + 4 - 2 = 6</span>
+                      </div>
+                    </div>
+                    <div class="result-chips" id="set-result-chips"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= TAB 2: RELATIONS ================= -->
+            <div class="tab-pane" id="tab-relations" role="tabpanel">
+              <div class="tool-layout">
+                <!-- Controls Column -->
+                <div class="tool-controls">
+                  <div class="control-header">
+                    <span class="control-subtitle">// RELATION DEFINITION</span>
+                    <div class="preset-links">
+                      <span>Presets:</span>
+                      <button type="button" class="preset-btn" onclick="loadRelPreset('equiv')">Equivalence</button>
+                      <button type="button" class="preset-btn" onclick="loadRelPreset('poset')">POSET (≤)</button>
+                      <button type="button" class="preset-btn" onclick="loadRelPreset('identity')">Identity</button>
+                      <button type="button" class="preset-btn" onclick="loadRelPreset('function')">Function</button>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-rel-set" class="field-label">
+                      <span>Underlying Set A</span>
+                      <span class="field-meta" id="rel-set-cardinality">|A| = 3</span>
+                    </label>
+                    <input type="text" id="input-rel-set" class="terminal-input" value="1, 2, 3" placeholder="e.g. 1, 2, 3" autocomplete="off" spellcheck="false">
+                  </div>
+
+                  <div class="form-group">
+                    <label for="input-rel-pairs" class="field-label">
+                      <span>Relation R (Ordered Pairs)</span>
+                      <span class="field-meta" id="rel-pairs-count">|R| = 5</span>
+                    </label>
+                    <textarea id="input-rel-pairs" class="terminal-input textarea-input" rows="3" placeholder="(1,1), (1,2), (2,1), (2,2), (3,3)" autocomplete="off" spellcheck="false">(1,1), (1,2), (2,1), (2,2), (3,3)</textarea>
+                    <span class="input-helper">Format: (x, y) pairs separated by commas. Numbers or characters supported.</span>
+                  </div>
+
+                  <div class="action-btn-row">
+                    <button type="button" class="btn btn-primary btn-block" onclick="analyzeRelation()">
+                      Evaluate Properties & Classify
+                    </button>
+                  </div>
+
+                  <!-- Relation Adjacency Matrix -->
+                  <div class="matrix-card">
+                    <div class="matrix-header">
+                      <span class="control-subtitle">// RELATION MATRIX MR</span>
+                      <span class="matrix-dim" id="matrix-dim">3 × 3</span>
+                    </div>
+                    <div class="matrix-container" id="relation-matrix-view">
+                      <!-- Rendered via JS -->
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Verification Checks Column -->
+                <div class="tool-preview">
+                  <div class="checks-header">
+                    <span class="control-subtitle">// 8 PROPERTY CHECKS</span>
+                    <span class="overall-badge" id="relation-summary-badge">EQUIVALENCE RELATION</span>
+                  </div>
+
+                  <div class="checks-grid" id="checks-grid">
+                    <!-- Checks injected via JS -->
+                  </div>
+
+                  <!-- Equivalence Classes / POSET Analysis Console -->
+                  <div class="console-output">
+                    <div class="console-header">
+                      <span class="console-title">// STRUCTURAL DEDUCTION</span>
+                      <span class="console-badge" id="deduction-badge">PARTITION READY</span>
+                    </div>
+                    <div class="console-content" id="relation-details-content">
+                      <!-- Detail rows injected via JS -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ================= TAB 3: COUNTING ================= -->
+            <div class="tab-pane" id="tab-counting" role="tabpanel">
+              <div class="tool-layout">
+                <!-- Controls Column -->
+                <div class="tool-controls">
+                  <div class="control-header">
+                    <span class="control-subtitle">// COUNTING PARAMETERS</span>
+                    <div class="preset-links">
+                      <span>Presets:</span>
+                      <button type="button" class="preset-btn" onclick="loadCountingPreset(5, 3)">n=5, r=3</button>
+                      <button type="button" class="preset-btn" onclick="loadCountingPreset(8, 4)">n=8, r=4</button>
+                      <button type="button" class="preset-btn" onclick="loadCountingPreset(10, 2)">n=10, r=2</button>
+                    </div>
+                  </div>
+
+                  <div class="input-row-grid">
+                    <div class="form-group">
+                      <label for="input-count-n" class="field-label">
+                        <span>Total Items (n)</span>
+                        <span class="field-meta">n ≥ 0</span>
+                      </label>
+                      <input type="number" id="input-count-n" class="terminal-input" min="0" max="20" value="5">
+                    </div>
+
+                    <div class="form-group">
+                      <label for="input-count-r" class="field-label">
+                        <span>Selected Items (r)</span>
+                        <span class="field-meta">0 ≤ r ≤ n</span>
+                      </label>
+                      <input type="number" id="input-count-r" class="terminal-input" min="0" max="20" value="3">
+                    </div>
+                  </div>
+
+                  <!-- Quick Calculation Cards -->
+                  <div class="counting-cards-grid">
+                    <div class="counting-stat-card active-card">
+                      <div class="stat-top">
+                        <span class="stat-label">Permutations</span>
+                        <span class="stat-formula">nPr = n! / (n-r)!</span>
+                      </div>
+                      <div class="stat-value" id="val-npr">60</div>
+                      <div class="stat-sub" id="sub-npr">Order matters · Arrangements</div>
+                    </div>
+
+                    <div class="counting-stat-card active-card">
+                      <div class="stat-top">
+                        <span class="stat-label">Combinations</span>
+                        <span class="stat-formula">nCr = n! / [r!(n-r)!]</span>
+                      </div>
+                      <div class="stat-value text-accent" id="val-ncr">10</div>
+                      <div class="stat-sub" id="sub-ncr">Order irrelevant · Subsets</div>
+                    </div>
+                  </div>
+
+                  <!-- Auxiliary Counting Principles (Derangements & Pigeonhole) -->
+                  <div class="aux-counting-section">
+                    <span class="control-subtitle">// AUXILIARY TOOLS</span>
+                    <div class="aux-grid">
+                      <!-- Derangements -->
+                      <div class="aux-card">
+                        <div class="aux-title">
+                          <span>Derangements !n</span>
+                          <span class="aux-badge" id="badge-derangement">!5 = 44</span>
+                        </div>
+                        <p class="aux-desc">Permutations of n items where no element stays in its original position.</p>
+                      </div>
+
+                      <!-- Pigeonhole Principle -->
+                      <div class="aux-card">
+                        <div class="aux-title">
+                          <span>Pigeonhole Principle</span>
+                          <span class="aux-badge">⌈N / k⌉</span>
+                        </div>
+                        <div class="php-calc">
+                          <div class="php-inputs">
+                            <input type="number" id="php-items" class="terminal-input-sm" value="13" min="1" title="Items (Pigeons)"> items in 
+                            <input type="number" id="php-holes" class="terminal-input-sm" value="12" min="1" title="Boxes (Holes)"> boxes
+                            <button type="button" class="btn btn-ghost btn-xs" onclick="calcPHP()">Solve</button>
+                          </div>
+                          <div class="php-result" id="php-result-text">
+                            At least <strong class="text-accent">2</strong> items share a box.
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Visualizer Column (Pascal's Triangle & Binomial Expansion) -->
+                <div class="tool-preview">
+                  <!-- Binomial Theorem Box -->
+                  <div class="console-output">
+                    <div class="console-header">
+                      <span class="console-title">// BINOMIAL THEOREM EXPANSION</span>
+                      <span class="console-badge" id="binomial-badge">(x + y)⁵</span>
+                    </div>
+                    <div class="console-content">
+                      <div class="binomial-formula-rendered" id="binomial-formula">
+                        <!-- Rendered dynamically -->
+                      </div>
+                      <div class="console-row" style="margin-top: 10px;">
+                        <span class="c-key">Sum of Coeffs:</span>
+                        <span class="c-val" id="sum-coeffs">2⁵ = 32</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Pascal's Triangle Pyramid -->
+                  <div class="pascal-wrapper">
+                    <div class="pascal-header">
+                      <div class="pascal-title-block">
+                        <span class="pascal-tag">// PASCAL'S TRIANGLE</span>
+                        <span class="pascal-caption">Highlighted row n = <span id="pascal-n-label">5</span></span>
+                      </div>
+                      <div class="pascal-controls">
+                        <label for="pascal-depth">Rows:</label>
+                        <select id="pascal-depth" class="terminal-select" onchange="renderPascalTriangle()">
+                          <option value="6">6 rows</option>
+                          <option value="7">7 rows</option>
+                          <option value="8" selected>8 rows</option>
+                          <option value="9">9 rows</option>
+                          <option value="10">10 rows</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="pascal-pyramid" id="pascal-pyramid-container">
+                      <!-- Rendered dynamically via JS -->
+                    </div>
+                    
+                    <div class="pascal-footnote">
+                      <span>Formula: <code class="code-inline">C(n, k) = C(n-1, k-1) + C(n-1, k)</code></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="steps-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// WORKFLOW</span>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-desc">A predictable, verifiable pipeline built for discrete mathematics learning.</p>
+        </div>
+
+        <div class="steps-grid">
+          <!-- Step 1 -->
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Choose a Module</h3>
+            <p class="step-desc">
+              Select between Set Theory &amp; Logic, Relations &amp; Functions, Counting Principles, or Modular Arithmetic. Each unit has its own page of visual topics.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Enter Your Input</h3>
+            <p class="step-desc">
+              Provide comma-separated sets, ordered pairs (a,b), or n and r values. Built-in presets are available for testing.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3 class="step-title">See Visual Output</h3>
+            <p class="step-desc">
+              Inspect dynamic SVG Venn highlights, verified property checks with counterexamples, relation matrices, and Pascal rows.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-center">
+        <span class="footer-brand">{ <span class="brand-math">Math</span><span class="brand-verse">Verse</span> }</span>
+        <span class="footer-copy">· Interactive Discrete Mathematics Engine</span>
+      </div>
+      <a href="#top" class="footer-link footer-top-btn">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Script logic -->
+  <script src="script.js"></script>
+</body>
+</html>

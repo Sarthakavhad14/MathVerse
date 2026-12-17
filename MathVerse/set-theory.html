@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Theory &amp; Logic — MathVerse</title>
+  <meta name="description" content="Unit 1 of MathVerse: set operations, inclusion–exclusion, power sets, countability, Cantor's diagonal argument, propositional logic, quantifiers, proof methods and mathematical induction — all visual and interactive.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar" id="top">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <svg class="brand-logo" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="11" cy="14" r="7.5" stroke="#ededef" stroke-width="1.5" stroke-opacity="0.85" />
+          <circle cx="17" cy="14" r="7.5" stroke="#8b7cf6" stroke-width="1.5" />
+          <path d="M14,7.13 A7.5,7.5 0 0,1 14,20.87 A7.5,7.5 0 0,1 14,7.13 Z" fill="#8b7cf6" fill-opacity="0.3" stroke="#8b7cf6" stroke-width="1" />
+        </svg>
+        <span class="brand-bracket">{</span>
+        <span class="brand-math">Math</span><span class="brand-verse">Verse</span>
+        <span class="brand-bracket">}</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#modules" class="nav-link">Modules</a>
+        <a href="index.html#demo" class="nav-link">Demo</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+      </nav>
+
+      <a href="index.html#demo" class="btn btn-ghost btn-sm nav-cta">Launch REPL</a>
+    </div>
+  </header>
+
+  <!-- ==================== TOPIC NAVIGATION (sticky) ==================== -->
+  <nav class="topic-nav" aria-label="Unit 1 topics">
+    <div class="topic-nav-inner" id="topic-nav">
+      <a class="topic-link" href="#ops"><span class="tl-num">1.1</span>Set Operations</a>
+      <a class="topic-link" href="#types"><span class="tl-num">1.2</span>Types of Sets</a>
+      <a class="topic-link" href="#pie"><span class="tl-num">1.3</span>Inclusion–Exclusion</a>
+      <a class="topic-link" href="#powerset"><span class="tl-num">1.4</span>Power Set</a>
+      <a class="topic-link" href="#countable"><span class="tl-num">1.5</span>Countable Sets</a>
+      <a class="topic-link" href="#cantor"><span class="tl-num">1.6</span>Cantor's Diagonal</a>
+      <a class="topic-link" href="#logic"><span class="tl-num">1.7</span>Logic Connectives</a>
+      <a class="topic-link" href="#equiv"><span class="tl-num">1.8</span>Equivalences</a>
+      <a class="topic-link" href="#quant"><span class="tl-num">1.9</span>Quantifiers</a>
+      <a class="topic-link" href="#proofs"><span class="tl-num">1.10</span>Proof Methods</a>
+      <a class="topic-link" href="#induction"><span class="tl-num">1.11</span>Induction</a>
+      <a class="topic-link" href="#laws"><span class="tl-num">★</span>Key Laws</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== SUBPAGE HERO ==================== -->
+    <section class="subpage-hero">
+      <div class="container">
+        <a href="index.html#modules" class="back-link">← Back to Modules</a>
+        <div class="badge-pill">
+          <span class="status-dot"></span>
+          <span>Module 01 · Unit 1 · Set Theory &amp; Logic</span>
+        </div>
+        <h1 class="subpage-title">Set Theory &amp; Logic</h1>
+        <p class="subpage-desc">
+          From sets and Venn diagrams to different sizes of infinity, truth tables and proofs. Every idea in Unit 1 comes with a concept explanation on the left and a visual you can play with on the right.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 1.1 SET OPERATIONS ==================== -->
+    <section class="subpage-main" id="ops">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.1 SET OPERATIONS</span>
+          <h2 class="section-title">Set Operations &amp; Venn Diagram</h2>
+          <p class="section-desc">A set is an unordered collection of distinct objects. Type two sets, pick an operation, and the matching region of the Venn diagram lights up with the real elements inside it.</p>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">
+              <span class="terminal-filename">set_theory.js</span>
+              <span class="terminal-state">— module active</span>
+            </div>
+            <div class="terminal-status">
+              <span class="status-indicator"></span>
+              <span class="status-label">READY</span>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="tool-layout">
+              <!-- Controls Column -->
+              <div class="tool-controls">
+                <div class="control-header">
+                  <span class="control-subtitle">// INPUT SETS</span>
+                  <div class="preset-links">
+                    <span>Presets:</span>
+                    <button type="button" class="preset-btn" onclick="loadSetPreset('basic')">Standard</button>
+                    <button type="button" class="preset-btn" onclick="loadSetPreset('disjoint')">Disjoint</button>
+                    <button type="button" class="preset-btn" onclick="loadSetPreset('subset')">A ⊆ B</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-set-a" class="field-label">
+                    <span>Set A</span>
+                    <span class="field-meta" id="cardinality-a">|A| = 4</span>
+                  </label>
+                  <input type="text" id="input-set-a" class="terminal-input" value="1, 2, 3, 4" placeholder="e.g. 1, 2, 3, 4" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="form-group">
+                  <label for="input-set-b" class="field-label">
+                    <span>Set B</span>
+                    <span class="field-meta" id="cardinality-b">|B| = 4</span>
+                  </label>
+                  <input type="text" id="input-set-b" class="terminal-input" value="3, 4, 5, 6" placeholder="e.g. 3, 4, 5, 6" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="form-group">
+                  <label for="input-set-u" class="field-label">
+                    <span>Universal Set U</span>
+                    <span class="field-meta" id="cardinality-u">|U| = 8</span>
+                  </label>
+                  <input type="text" id="input-set-u" class="terminal-input" value="1, 2, 3, 4, 5, 6, 7, 8" placeholder="e.g. 1, 2, 3, 4, 5, 6, 7, 8" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="operation-group">
+                  <span class="control-subtitle">// OPERATIONS</span>
+                  <div class="operation-buttons">
+                    <button type="button" class="op-btn active" data-op="union" onclick="computeSetOp('union')">Union (A ∪ B)</button>
+                    <button type="button" class="op-btn" data-op="intersection" onclick="computeSetOp('intersection')">Intersection (A ∩ B)</button>
+                    <button type="button" class="op-btn" data-op="diff-a-b" onclick="computeSetOp('diff-a-b')">Diff (A \ B)</button>
+                    <button type="button" class="op-btn" data-op="diff-b-a" onclick="computeSetOp('diff-b-a')">Diff (B \ A)</button>
+                    <button type="button" class="op-btn" data-op="sym-diff" onclick="computeSetOp('sym-diff')">Sym Diff (A Δ B)</button>
+                    <button type="button" class="op-btn" data-op="comp-a" onclick="computeSetOp('comp-a')">Comp (A')</button>
+                    <button type="button" class="op-btn" data-op="cartesian" onclick="computeSetOp('cartesian')">Cartesian (A × B)</button>
+                    <button type="button" class="op-btn" data-op="powerset-a" onclick="computeSetOp('powerset-a')">Power Set 𝒫(A)</button>
+                  </div>
+                </div>
+
+                <div class="example-box">
+                  <b>REMEMBER</b>
+                  Order and repetition do not matter in a set: { 1, 2, 2, 3 } = { 3, 1, 2 }. Try typing duplicates above and notice |A| does not change.
+                </div>
+              </div>
+
+              <!-- Visualizer & Output Column -->
+              <div class="tool-preview">
+                <div class="venn-wrapper">
+                  <div class="venn-header">
+                    <span class="venn-tag">// DYNAMIC VENN DIAGRAM</span>
+                    <span class="venn-highlight-name" id="venn-highlight-label">Region: A ∪ B</span>
+                  </div>
+
+                  <div class="venn-svg-container">
+                    <svg id="venn-svg" viewBox="0 0 400 240" class="venn-svg" xmlns="http://www.w3.org/2000/svg">
+                      <defs>
+                        <mask id="mask-only-a">
+                          <rect x="0" y="0" width="400" height="240" fill="#ffffff" />
+                          <circle cx="245" cy="120" r="75" fill="#000000" />
+                        </mask>
+                        <clipPath id="clip-inter">
+                          <circle cx="245" cy="120" r="75" />
+                        </clipPath>
+                        <mask id="mask-only-b">
+                          <rect x="0" y="0" width="400" height="240" fill="#ffffff" />
+                          <circle cx="155" cy="120" r="75" fill="#000000" />
+                        </mask>
+                        <mask id="mask-outside">
+                          <rect x="0" y="0" width="400" height="240" fill="#ffffff" />
+                          <circle cx="155" cy="120" r="75" fill="#000000" />
+                          <circle cx="245" cy="120" r="75" fill="#000000" />
+                        </mask>
+                      </defs>
+
+                      <rect id="venn-rect-u" x="10" y="10" width="380" height="220" rx="8" class="venn-universal" />
+                      <text x="25" y="32" class="venn-text-u">U</text>
+                      <rect id="venn-region-outside" x="10" y="10" width="380" height="220" rx="8" mask="url(#mask-outside)" class="venn-region-subtle" />
+
+                      <circle cx="155" cy="120" r="75" class="venn-circle-base" />
+                      <circle cx="245" cy="120" r="75" class="venn-circle-base" />
+
+                      <circle id="venn-region-only-a" cx="155" cy="120" r="75" mask="url(#mask-only-a)" class="venn-region" />
+                      <circle id="venn-region-inter" cx="155" cy="120" r="75" clip-path="url(#clip-inter)" class="venn-region" />
+                      <circle id="venn-region-only-b" cx="245" cy="120" r="75" mask="url(#mask-only-b)" class="venn-region" />
+
+                      <circle cx="155" cy="120" r="75" class="venn-outline" />
+                      <circle cx="245" cy="120" r="75" class="venn-outline" />
+
+                      <text x="115" y="65" class="venn-label">Set A</text>
+                      <text x="285" y="65" class="venn-label">Set B</text>
+
+                      <text id="badge-only-a" x="125" y="125" class="venn-count">2</text>
+                      <text id="badge-inter" x="200" y="125" class="venn-count">2</text>
+                      <text id="badge-only-b" x="275" y="125" class="venn-count">2</text>
+                      <text id="badge-outside" x="355" y="215" class="venn-count-u">2</text>
+
+                      <text id="elems-only-a" x="125" y="143" class="venn-elems"></text>
+                      <text id="elems-inter" x="200" y="143" class="venn-elems"></text>
+                      <text id="elems-only-b" x="275" y="143" class="venn-elems"></text>
+                    </svg>
+                  </div>
+
+                  <div class="venn-legend">
+                    <div class="legend-item"><span class="legend-dot dot-a"></span> A \ B: <code id="legend-val-a">{1, 2}</code></div>
+                    <div class="legend-item"><span class="legend-dot dot-inter"></span> A ∩ B: <code id="legend-val-inter">{3, 4}</code></div>
+                    <div class="legend-item"><span class="legend-dot dot-b"></span> B \ A: <code id="legend-val-b">{5, 6}</code></div>
+                    <div class="legend-item"><span class="legend-dot dot-u"></span> U outside: <code id="legend-val-u">{7, 8}</code></div>
+                  </div>
+                </div>
+
+                <div class="console-output">
+                  <div class="console-header">
+                    <span class="console-title">// CONSOLE OUTPUT</span>
+                    <span class="console-badge" id="set-op-badge">A ∪ B</span>
+                  </div>
+                  <div class="console-content">
+                    <div class="console-row">
+                      <span class="c-key">Operation:</span>
+                      <span class="c-val text-accent" id="set-output-formula">A ∪ B = { x | x ∈ A ∨ x ∈ B }</span>
+                    </div>
+                    <div class="console-row">
+                      <span class="c-key">Result Set:</span>
+                      <span class="c-val c-highlight" id="set-output-result">{ 1, 2, 3, 4, 5, 6 }</span>
+                    </div>
+                    <div class="console-row">
+                      <span class="c-key">Cardinality:</span>
+                      <span class="c-val" id="set-output-cardinality">|A ∪ B| = 6</span>
+                    </div>
+                    <div class="console-row">
+                      <span class="c-key">Law / Note:</span>
+                      <span class="c-val text-muted" id="set-output-note">|A ∪ B| = |A| + |B| - |A ∩ B| = 4 + 4 - 2 = 6</span>
+                    </div>
+                  </div>
+                  <div class="result-chips" id="set-result-chips"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.2 TYPES OF SETS ==================== -->
+    <section class="concept-section" id="types">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.2 TYPES OF SETS</span>
+          <h2 class="section-title">Finite, Infinite, Bounded &amp; Unbounded</h2>
+          <p class="section-desc">Three separate questions classify any set: how many elements, how far they spread on the number line, and whether they can be listed one by one.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Three independent questions</h4>
+              <ul>
+                <li><strong>Finite / Infinite:</strong> can you count the elements and stop? If yes, |A| = n for some natural number n.</li>
+                <li><strong>Bounded / Unbounded:</strong> is there a number M with −M ≤ x ≤ M for every x in the set? If the elements run off towards ±∞, the set is unbounded.</li>
+                <li><strong>Countable / Uncountable:</strong> can the elements be listed as 1st, 2nd, 3rd, …? (Explained in 1.5 and 1.6.)</li>
+              </ul>
+            </div>
+            <div class="formula-box">bounded ⇏ finite &nbsp;&nbsp;·&nbsp;&nbsp; [0, 3] is bounded but has infinitely many reals<br>finite ⇒ bounded &amp; countable</div>
+            <div class="theory-block">
+              <h4>Naïve vs Axiomatic set theory</h4>
+              <p><strong>Naïve (Cantorian) set theory</strong> says any description defines a set. Bertrand Russell showed this breaks: let <code>R = { x | x ∉ x }</code>, the set of all sets that do not contain themselves. Asking "is R ∈ R?" gives a contradiction either way. Try it on the right.</p>
+              <p><strong>Axiomatic set theory (ZFC)</strong> fixes this by allowing sets to be built only through fixed rules (axioms), for example taking a subset of a set that already exists. R can never be built, so the paradox disappears.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">set_types.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">INTERACTIVE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <div class="seg" id="types-filter" role="group" aria-label="Filter sets">
+                  <button type="button" class="seg-btn active" data-filter="all">All</button>
+                  <button type="button" class="seg-btn" data-filter="finite">Finite</button>
+                  <button type="button" class="seg-btn" data-filter="infinite">Infinite</button>
+                  <button type="button" class="seg-btn" data-filter="bounded">Bounded</button>
+                  <button type="button" class="seg-btn" data-filter="unbounded">Unbounded</button>
+                  <button type="button" class="seg-btn" data-filter="countable">Countable</button>
+                  <button type="button" class="seg-btn" data-filter="uncountable">Uncountable</button>
+                </div>
+              </div>
+              <div class="types-grid" id="types-grid"></div>
+              <div class="viz-caption" id="types-caption"></div>
+
+              <div class="paradox-box">
+                <div class="sub-viz-title"><span>// RUSSELL'S PARADOX · R = { x | x ∉ x }</span></div>
+                <div class="viz-toolbar">
+                  <button type="button" class="btn btn-ghost btn-sm" id="russell-yes">Assume R ∈ R</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="russell-no">Assume R ∉ R</button>
+                </div>
+                <div class="russell-out" id="russell-out">Pick an assumption to see what happens.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.3 INCLUSION–EXCLUSION ==================== -->
+    <section class="concept-section" id="pie">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.3 PRINCIPLE OF INCLUSION–EXCLUSION</span>
+          <h2 class="section-title">Why We Subtract the Intersections</h2>
+          <p class="section-desc">Step through the formula term by term. Each region shows how many times it has been counted so far (×1 green, ×2 amber, ×3 red). The goal is every region at ×1.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>The problem</h4>
+              <p>We want |A ∪ B|, the number of elements in <em>at least one</em> set. Adding |A| + |B| counts every element of A ∩ B <strong>twice</strong>: once as a member of A and once as a member of B.</p>
+            </div>
+            <div class="formula-box">|A ∪ B| = |A| + |B| − |A ∩ B|</div>
+            <div class="theory-block">
+              <h4>Three sets: why add the centre back?</h4>
+              <p>After adding |A| + |B| + |C|, the centre A ∩ B ∩ C has been counted 3 times. Subtracting the three pairwise intersections removes it 3 times, leaving 0. So it has to be <strong>added back once</strong>.</p>
+            </div>
+            <div class="formula-box">|A ∪ B ∪ C| = |A| + |B| + |C|<br>&nbsp;&nbsp;&nbsp;&nbsp;− |A∩B| − |A∩C| − |B∩C|<br>&nbsp;&nbsp;&nbsp;&nbsp;+ |A∩B∩C|</div>
+            <div class="theory-block">
+              <h4>General pattern</h4>
+              <p>Add the single sets, subtract all pairs, add all triples, subtract all quadruples… with alternating signs. Every element ends up counted exactly once.</p>
+            </div>
+            <div class="example-box"><b>EXAMPLE</b>In a class, 23 play cricket, 20 football and 17 chess. 7 play cricket &amp; football, 6 cricket &amp; chess, 5 football &amp; chess, and 2 play all three. Students playing at least one sport = 23 + 20 + 17 − 7 − 6 − 5 + 2 = <strong>44</strong>.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">inclusion_exclusion.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <div class="seg" id="ie-mode" role="group" aria-label="Number of sets">
+                  <button type="button" class="seg-btn" data-mode="2">2 sets</button>
+                  <button type="button" class="seg-btn active" data-mode="3">3 sets</button>
+                </div>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="ie-prev">← Prev</button>
+                <button type="button" class="btn btn-primary btn-sm" id="ie-next">Next →</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ie-play">▶ Play</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ie-reset">Reset</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ie-shuffle" title="Random region sizes">⟳ Numbers</button>
+              </div>
+              <div class="viz-stage">
+                <svg id="ie-svg" class="viz-svg" viewBox="0 0 420 300" role="img" aria-label="Inclusion-exclusion Venn diagram"></svg>
+              </div>
+              <div class="legend-row">
+                <span><i class="sw sw-0"></i>not counted</span>
+                <span><i class="sw sw-1"></i>counted once ✓</span>
+                <span><i class="sw sw-2"></i>counted twice</span>
+                <span><i class="sw sw-3"></i>counted 3 times</span>
+              </div>
+              <div class="ie-formula" id="ie-formula"></div>
+              <div class="viz-caption" id="ie-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.4 POWER SET ==================== -->
+    <section class="concept-section" id="powerset">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.4 POWER SET</span>
+          <h2 class="section-title">𝒫(A): All Subsets, and Why There Are 2ⁿ</h2>
+          <p class="section-desc">Every subset corresponds to a binary string: 1 means the element is IN, 0 means it is OUT. Arranged by size, the subsets form a lattice (a Hasse diagram).</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Definition</h4>
+              <p>The power set 𝒫(A) is the set of <strong>all</strong> subsets of A, including the empty set ∅ and A itself.</p>
+            </div>
+            <div class="formula-box">𝒫({a, b}) = { ∅, {a}, {b}, {a, b} } &nbsp;&nbsp;→&nbsp;&nbsp; |𝒫(A)| = 2^|A|</div>
+            <div class="theory-block">
+              <h4>Why exactly 2ⁿ?</h4>
+              <p>To build a subset, go through the n elements one by one and decide <strong>IN or OUT</strong>. That is 2 choices each time, so 2 × 2 × … × 2 = 2ⁿ subsets. Each subset is an n-bit binary number, so counting 000 → 111 in binary lists every subset exactly once.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Connections</h4>
+              <ul>
+                <li>Row k of the lattice holds C(n, k) subsets of size k, which is a row of <strong>Pascal's triangle</strong> (Unit 3). Their sum is 2ⁿ.</li>
+                <li>The lines show the relation ⊆, so (𝒫(A), ⊆) is a <strong>POSET</strong> and this picture is its Hasse diagram (Unit 2).</li>
+                <li><strong>Cantor's theorem:</strong> |𝒫(A)| &gt; |A| for every set, even infinite ones.</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">power_set_lattice.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">CLICK A SUBSET</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="ps-input" style="gap:8px">Set A (max 4)</label>
+                <input type="text" id="ps-input" class="terminal-input" value="a, b, c" style="max-width:180px" autocomplete="off" spellcheck="false">
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="ps-play">▶ Count in binary</button>
+              </div>
+              <div class="input-helper" id="ps-warn"></div>
+              <div class="viz-stage">
+                <svg id="ps-svg" class="viz-svg" viewBox="0 0 560 300" role="img" aria-label="Power set lattice"></svg>
+              </div>
+              <div class="viz-caption" id="ps-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.5 COUNTABLE SETS ==================== -->
+    <section class="concept-section" id="countable">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.5 COUNTABLE vs UNCOUNTABLE</span>
+          <h2 class="section-title">Listing an Infinite Set</h2>
+          <p class="section-desc">A set is countable if its elements can be written in a list, 1st, 2nd, 3rd, …, so that every element shows up somewhere. Some surprising sets turn out to be countable.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Definition</h4>
+              <p>A set S is <strong>countably infinite</strong> if there is a bijection f : ℕ → S, a perfect one-to-one pairing with 1, 2, 3, … Finite sets and countably infinite sets are together called <strong>countable</strong>. Their cardinality is written ℵ₀ (aleph-null).</p>
+            </div>
+            <div class="theory-block">
+              <h4>Surprise 1: ℤ is countable</h4>
+              <p>ℤ looks "twice as big" as ℕ, but just list it as 0, 1, −1, 2, −2, 3, … Every integer appears exactly once.</p>
+            </div>
+            <div class="formula-box">f(n) = n/2 &nbsp;&nbsp;if n even<br>f(n) = −(n−1)/2 &nbsp;if n odd</div>
+            <div class="theory-block">
+              <h4>Surprise 2: ℚ is countable</h4>
+              <p>Arrange every fraction p/q in a grid (row p, column q). A single row is infinite, so you cannot finish row 1 first. Instead, walk the <strong>diagonals in a zigzag</strong> and skip duplicates such as 2/2 = 1/1. Every positive rational gets a position in the list.</p>
+            </div>
+            <div class="example-box"><b>INTUITION · HILBERT'S HOTEL</b>A hotel with infinitely many rooms is full. A new guest arrives, so everyone moves from room n to room n + 1, and room 1 is free. Infinite sets can be put in bijection with a proper subset of themselves.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">countability.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div>
+                <div class="sub-viz-title">
+                  <span>// BIJECTION ℕ → ℤ</span>
+                  <button type="button" class="btn btn-ghost btn-xs" id="nz-play">▶ Play</button>
+                </div>
+                <div class="viz-stage"><div class="pair-strip" id="nz-strip"></div></div>
+              </div>
+              <div class="viz-caption" id="nz-caption"></div>
+
+              <div>
+                <div class="sub-viz-title">
+                  <span>// ℚ⁺ ZIGZAG ENUMERATION (rows p, columns q)</span>
+                  <span class="viz-toolbar">
+                    <button type="button" class="btn btn-ghost btn-xs" id="zz-step">Step</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="zz-play">▶ Play</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="zz-reset">Reset</button>
+                  </span>
+                </div>
+                <div class="viz-stage" style="display:flex;justify-content:center">
+                  <svg id="zz-svg" class="viz-svg" viewBox="0 0 290 282" style="max-width:340px" role="img" aria-label="Zigzag enumeration of rationals"></svg>
+                </div>
+              </div>
+              <div class="viz-caption" id="zz-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.6 CANTOR'S DIAGONALIZATION ==================== -->
+    <section class="concept-section" id="cantor">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.6 CANTOR'S DIAGONALIZATION ARGUMENT</span>
+          <h2 class="section-title">Some Infinities Are Bigger</h2>
+          <p class="section-desc">Suppose someone claims to have listed every infinite binary sequence. Flipping the diagonal digits builds a sequence that cannot be anywhere in the list.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Claim</h4>
+              <p>The set of all infinite binary sequences (equivalently, the real numbers in (0, 1)) is <strong>uncountable</strong>: no list f(1), f(2), f(3), … can contain all of them.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Proof (by contradiction)</h4>
+              <ol>
+                <li>Assume a complete list exists.</li>
+                <li>Build a new sequence s*: its n-th digit is the <strong>flip</strong> of the n-th digit of f(n).</li>
+                <li>s* differs from f(1) at digit 1, from f(2) at digit 2, and in general from f(n) at digit n.</li>
+                <li>So s* equals no sequence in the list, and the list was not complete. Contradiction.</li>
+              </ol>
+            </div>
+            <div class="formula-box">s*ₙ = 1 − f(n)ₙ &nbsp;&nbsp;⇒&nbsp;&nbsp; s* ≠ f(n) for all n</div>
+            <div class="theory-block">
+              <h4>Consequences</h4>
+              <ul>
+                <li>|ℝ| &gt; |ℕ|: there are different sizes of infinity.</li>
+                <li>The same trick proves |𝒫(ℕ)| &gt; |ℕ| (Cantor's theorem).</li>
+                <li>Countable: ℕ, ℤ, ℚ. Uncountable: ℝ, any interval [a, b] with a &lt; b, 𝒫(ℕ).</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">cantor_diagonal.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-primary btn-sm" id="cantor-step">Step →</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cantor-play">▶ Play</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cantor-reset">Reset</button>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="cantor-new">⟳ New list</button>
+              </div>
+              <div class="viz-stage">
+                <table class="cantor-table" id="cantor-table" aria-label="Cantor diagonal table"></table>
+              </div>
+              <div class="viz-caption" id="cantor-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.7 PROPOSITIONAL LOGIC ==================== -->
+    <section class="concept-section" id="logic">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.7 PROPOSITIONAL LOGIC</span>
+          <h2 class="section-title">Connectives, Truth Tables &amp; Circuits</h2>
+          <p class="section-desc">Flip p and q to see every connective update at once. The matching truth-table row lights up, and AND / OR behave like switches in series and in parallel.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Proposition</h4>
+              <p>A declarative statement that is either <strong>True or False</strong>, never both. "7 is prime" is a proposition. "Close the door" and "x + 1 = 5" are not (a command, and a statement whose truth depends on x).</p>
+            </div>
+            <div class="theory-block">
+              <h4>Connectives</h4>
+              <ul>
+                <li><code>¬p</code> NOT: flips the truth value</li>
+                <li><code>p ∧ q</code> AND: true only if both are true</li>
+                <li><code>p ∨ q</code> OR: true if at least one is true</li>
+                <li><code>p ⊕ q</code> XOR: true if exactly one is true</li>
+                <li><code>p → q</code> IMPLIES: false <strong>only</strong> when p is T and q is F</li>
+                <li><code>p ↔ q</code> IFF: true when p and q have the same value</li>
+              </ul>
+            </div>
+            <div class="theory-block">
+              <h4>The implication trap</h4>
+              <p>Think of p → q as a <strong>promise</strong>: "If it rains, I carry an umbrella." The promise is broken only if it rains and there is no umbrella. On a dry day the promise is not broken, so the implication is <em>vacuously true</em>.</p>
+            </div>
+            <div class="formula-box">converse: q → p &nbsp;·&nbsp; inverse: ¬p → ¬q<br>contrapositive: ¬q → ¬p &nbsp;≡&nbsp; p → q</div>
+            <div class="example-box"><b>TRANSLATING ENGLISH</b>"You can use the lab only if you are a CSE student or not a first-year."<br>l = use lab, c = CSE student, f = first-year &nbsp;→&nbsp; <code>l → (c ∨ ¬f)</code></div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">connectives.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">INTERACTIVE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <button type="button" class="switch-btn" id="lg-p" aria-label="Toggle p"><span>p</span><span class="switch-track"></span><span class="switch-val">T</span></button>
+                <button type="button" class="switch-btn" id="lg-q" aria-label="Toggle q"><span>q</span><span class="switch-track"></span><span class="switch-val">F</span></button>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="lg-play">▶ Play</button>
+              </div>
+
+              <div class="lamp-grid" id="lg-lamps"></div>
+
+              <div class="circuit-grid">
+                <div class="circuit-card">
+                  <div class="circuit-title">// p ∧ q = switches in SERIES</div>
+                  <svg class="viz-svg" viewBox="0 0 260 80" aria-hidden="true">
+                    <line class="wire" x1="14" y1="40" x2="56" y2="40"/>
+                    <line class="wire" x1="14" y1="30" x2="14" y2="50"/>
+                    <circle class="sw-node" cx="56" cy="40" r="3"/>
+                    <line id="sw-and-p" class="sw-blade" x1="56" y1="40" x2="96" y2="40" style="transform-origin:56px 40px"/>
+                    <circle class="sw-node" cx="96" cy="40" r="3"/>
+                    <text class="circuit-label" x="76" y="64">p</text>
+                    <line class="wire" x1="96" y1="40" x2="126" y2="40"/>
+                    <circle class="sw-node" cx="126" cy="40" r="3"/>
+                    <line id="sw-and-q" class="sw-blade" x1="126" y1="40" x2="166" y2="40" style="transform-origin:126px 40px"/>
+                    <circle class="sw-node" cx="166" cy="40" r="3"/>
+                    <text class="circuit-label" x="146" y="64">q</text>
+                    <line class="wire" x1="166" y1="40" x2="207" y2="40"/>
+                    <circle id="bulb-and" class="bulb" cx="220" cy="40" r="13"/>
+                    <line class="wire" x1="233" y1="40" x2="250" y2="40"/>
+                    <text class="circuit-label" x="220" y="72">lamp</text>
+                  </svg>
+                </div>
+                <div class="circuit-card">
+                  <div class="circuit-title">// p ∨ q = switches in PARALLEL</div>
+                  <svg class="viz-svg" viewBox="0 0 260 100" aria-hidden="true">
+                    <line class="wire" x1="14" y1="50" x2="40" y2="50"/>
+                    <line class="wire" x1="14" y1="40" x2="14" y2="60"/>
+                    <line class="wire" x1="40" y1="25" x2="40" y2="75"/>
+                    <line class="wire" x1="40" y1="25" x2="70" y2="25"/>
+                    <circle class="sw-node" cx="70" cy="25" r="3"/>
+                    <line id="sw-or-p" class="sw-blade" x1="70" y1="25" x2="110" y2="25" style="transform-origin:70px 25px"/>
+                    <circle class="sw-node" cx="110" cy="25" r="3"/>
+                    <line class="wire" x1="110" y1="25" x2="150" y2="25"/>
+                    <text class="circuit-label" x="90" y="12">p</text>
+                    <line class="wire" x1="40" y1="75" x2="70" y2="75"/>
+                    <circle class="sw-node" cx="70" cy="75" r="3"/>
+                    <line id="sw-or-q" class="sw-blade" x1="70" y1="75" x2="110" y2="75" style="transform-origin:70px 75px"/>
+                    <circle class="sw-node" cx="110" cy="75" r="3"/>
+                    <line class="wire" x1="110" y1="75" x2="150" y2="75"/>
+                    <text class="circuit-label" x="90" y="96">q</text>
+                    <line class="wire" x1="150" y1="25" x2="150" y2="75"/>
+                    <line class="wire" x1="150" y1="50" x2="207" y2="50"/>
+                    <circle id="bulb-or" class="bulb" cx="220" cy="50" r="13"/>
+                    <line class="wire" x1="233" y1="50" x2="250" y2="50"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="viz-stage">
+                <table class="truth-table" id="lg-table" aria-label="Truth table"></table>
+              </div>
+              <div class="viz-caption" id="lg-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.8 PROPOSITIONAL EQUIVALENCES ==================== -->
+    <section class="concept-section" id="equiv">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.8 PROPOSITIONAL EQUIVALENCES</span>
+          <h2 class="section-title">Truth-Table Generator &amp; Equivalence Checker</h2>
+          <p class="section-desc">Type any formula. MathVerse builds its full truth table with every intermediate step, classifies it, and checks whether a second formula is logically equivalent.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Classifying a compound proposition</h4>
+              <ul>
+                <li><strong>Tautology:</strong> true in every row (e.g. p ∨ ¬p)</li>
+                <li><strong>Contradiction:</strong> false in every row (e.g. p ∧ ¬p)</li>
+                <li><strong>Contingency:</strong> true in some rows, false in others</li>
+              </ul>
+            </div>
+            <div class="theory-block">
+              <h4>Logical equivalence</h4>
+              <p>A ≡ B means A and B have <strong>identical final columns</strong> in the truth table, which is the same as saying A ↔ B is a tautology. Equivalent formulas can replace each other inside any proof.</p>
+            </div>
+            <div class="formula-box">¬(p ∧ q) ≡ ¬p ∨ ¬q &nbsp;&nbsp;(De Morgan)<br>¬(p ∨ q) ≡ ¬p ∧ ¬q &nbsp;&nbsp;(De Morgan)<br>p → q ≡ ¬p ∨ q<br>p → q ≡ ¬q → ¬p &nbsp;&nbsp;(contrapositive)<br>p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r)<br>¬¬p ≡ p &nbsp;&nbsp;·&nbsp;&nbsp; p ∨ (p ∧ q) ≡ p</div>
+            <div class="theory-block">
+              <h4>How to type</h4>
+              <p>Use the symbol buttons, or type <code>~</code> or <code>!</code> for NOT, <code>&amp;</code> or <code>^</code> for AND, <code>|</code> for OR, <code>-&gt;</code> for IMPLIES, <code>&lt;-&gt;</code> for IFF. Variables are single letters (up to 4); T and F are constants.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">truth_table.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">LIVE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="preset-links" id="eq-presets">
+                <span>Presets:</span>
+                <button type="button" class="preset-btn" data-e1="~(p & q)" data-e2="~p | ~q">De Morgan</button>
+                <button type="button" class="preset-btn" data-e1="p -> q" data-e2="~q -> ~p">Contrapositive</button>
+                <button type="button" class="preset-btn" data-e1="p -> q" data-e2="q -> p">Converse ≢</button>
+                <button type="button" class="preset-btn" data-e1="p & (q | r)" data-e2="(p & q) | (p & r)">Distributive</button>
+                <button type="button" class="preset-btn" data-e1="p | ~p" data-e2="">Tautology</button>
+                <button type="button" class="preset-btn" data-e1="(p -> q) & (q -> r) -> (p -> r)" data-e2="">Syllogism</button>
+              </div>
+              <div class="sym-bar" id="eq-syms">
+                <button type="button" class="sym-btn" data-ins="¬" title="NOT">¬</button>
+                <button type="button" class="sym-btn" data-ins=" ∧ " title="AND">∧</button>
+                <button type="button" class="sym-btn" data-ins=" ∨ " title="OR">∨</button>
+                <button type="button" class="sym-btn" data-ins=" ⊕ " title="XOR">⊕</button>
+                <button type="button" class="sym-btn" data-ins=" → " title="IMPLIES">→</button>
+                <button type="button" class="sym-btn" data-ins=" ↔ " title="IFF">↔</button>
+                <button type="button" class="sym-btn" data-ins="(" title="Open bracket">(</button>
+                <button type="button" class="sym-btn" data-ins=")" title="Close bracket">)</button>
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="eq-e1"><span>Expression E1</span></label>
+                <input type="text" id="eq-e1" class="terminal-input" value="~(p & q)" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="eq-e2"><span>Expression E2 (optional: compare with E1)</span></label>
+                <input type="text" id="eq-e2" class="terminal-input" value="~p | ~q" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="expr-error" id="eq-error"></div>
+              <div class="verdict-row" id="eq-verdict"></div>
+              <div class="viz-stage">
+                <table class="truth-table" id="eq-table" aria-label="Generated truth table"></table>
+              </div>
+              <div class="viz-caption" id="eq-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.9 QUANTIFIERS ==================== -->
+    <section class="concept-section" id="quant">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.9 PREDICATES &amp; QUANTIFIERS</span>
+          <h2 class="section-title">∀ "For All" and ∃ "There Exists"</h2>
+          <p class="section-desc">Pick a domain and a predicate. MathVerse checks every element one by one, then shows the counterexample that breaks ∀ or the witness that proves ∃.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Predicate</h4>
+              <p>P(x) is a statement with a variable, such as "x is even". It has no truth value until x gets a value (P(4) is True) or it is <strong>quantified</strong>.</p>
+            </div>
+            <div class="theory-block">
+              <h4>The two quantifiers</h4>
+              <ul>
+                <li><code>∀x P(x)</code> is true only if P(x) holds for <strong>every</strong> x in the domain. A single <strong>counterexample</strong> makes it false.</li>
+                <li><code>∃x P(x)</code> is true if <strong>at least one</strong> x (a <strong>witness</strong>) makes P(x) true.</li>
+              </ul>
+            </div>
+            <div class="formula-box">¬∀x P(x) ≡ ∃x ¬P(x)<br>¬∃x P(x) ≡ ∀x ¬P(x)</div>
+            <div class="theory-block">
+              <h4>The domain matters</h4>
+              <p>∀x (x &gt; 0) is TRUE on {1, …, 10} but FALSE on {−4, …, 5}. Switch the domain on the right and watch the answer change.</p>
+            </div>
+            <div class="example-box"><b>NESTED QUANTIFIERS · ORDER MATTERS</b>On ℤ: ∀x ∃y (x + y = 0) is TRUE (choose y = −x).<br>∃y ∀x (x + y = 0) is FALSE (no single y works for every x).</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">quantifiers.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="q-dom-sel">Domain</label>
+                <select id="q-dom-sel" class="terminal-select">
+                  <option value="pos">D = {1, 2, …, 10}</option>
+                  <option value="mix">D = {−4, −3, …, 5}</option>
+                </select>
+                <label class="field-label" for="q-pred-sel">P(x)</label>
+                <select id="q-pred-sel" class="terminal-select">
+                  <option value="even">x is even</option>
+                  <option value="pos">x &gt; 0</option>
+                  <option value="prime">x is prime</option>
+                  <option value="sq">x² ≥ x</option>
+                  <option value="div3">x is divisible by 3</option>
+                  <option value="gt10">x &gt; 10</option>
+                </select>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="q-run">▶ Check</button>
+              </div>
+              <div class="viz-stage">
+                <div class="domain-chips" id="q-domain"></div>
+              </div>
+              <div class="quant-results" id="q-results"></div>
+              <div class="viz-caption" id="q-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.10 PROOF METHODS ==================== -->
+    <section class="concept-section" id="proofs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.10 INTRODUCTION TO PROOFS</span>
+          <h2 class="section-title">Direct · Contrapositive · Contradiction · Counterexample</h2>
+          <p class="section-desc">The same kind of question attacked four ways. Reveal each proof one step at a time; every line shows the reason it is allowed.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>The four techniques</h4>
+              <ul>
+                <li><strong>Direct proof:</strong> assume p and chain true statements until you reach q.</li>
+                <li><strong>Contrapositive:</strong> prove ¬q → ¬p instead. It is equivalent to p → q and often easier.</li>
+                <li><strong>Contradiction:</strong> assume the statement is false and derive something impossible (⊥).</li>
+                <li><strong>Counterexample:</strong> to <em>disprove</em> "∀x P(x)", one x with ¬P(x) is enough.</li>
+              </ul>
+            </div>
+            <div class="theory-block">
+              <h4>Choosing a method</h4>
+              <ul>
+                <li>The hypothesis gives a usable formula (e.g. n = 2k + 1): try a <strong>direct</strong> proof.</li>
+                <li>The conclusion is a "negative" or hard to start from: try the <strong>contrapositive</strong>.</li>
+                <li>Statements like "is irrational" or "infinitely many": try <strong>contradiction</strong>.</li>
+                <li>You suspect the claim is false: hunt for a <strong>counterexample</strong>.</li>
+              </ul>
+            </div>
+            <div class="example-box"><b>PROVING PROGRAMS CORRECT</b>To show a loop is correct, state a <em>loop invariant</em> (true before every iteration) and prove it by induction on the number of iterations (see 1.11). When the loop ends, the invariant gives the result.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">proof_methods.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">STEP-BY-STEP</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="seg" id="proof-tabs" role="tablist">
+                <button type="button" class="seg-btn active" data-proof="direct">Direct</button>
+                <button type="button" class="seg-btn" data-proof="contra">Contrapositive</button>
+                <button type="button" class="seg-btn" data-proof="contradiction">Contradiction</button>
+                <button type="button" class="seg-btn" data-proof="counter">Counterexample</button>
+              </div>
+              <div class="proof-theorem" id="proof-theorem"></div>
+              <div><span class="proof-skeleton" id="proof-skeleton"></span></div>
+              <ol class="proof-steps" id="proof-steps"></ol>
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-primary btn-sm" id="proof-next">Next step →</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="proof-all">Show all</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="proof-reset">Reset</button>
+              </div>
+              <div class="viz-caption" id="proof-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 1.11 MATHEMATICAL INDUCTION ==================== -->
+    <section class="concept-section" id="induction">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 1.11 MATHEMATICAL INDUCTION</span>
+          <h2 class="section-title">The Domino Effect</h2>
+          <p class="section-desc">Infinitely many statements P(1), P(2), P(3), … proved with two finite steps. Run each step and watch the dominoes.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Principle</h4>
+              <p>To prove P(n) for every n ≥ 1:</p>
+              <ol>
+                <li><strong>Base case:</strong> show P(1) is true (the first domino falls).</li>
+                <li><strong>Inductive hypothesis:</strong> assume P(k) is true for an arbitrary k.</li>
+                <li><strong>Inductive step:</strong> using that assumption, prove P(k + 1) (each domino knocks over the next).</li>
+              </ol>
+            </div>
+            <div class="formula-box">[ P(1) ∧ ∀k ( P(k) → P(k+1) ) ] → ∀n P(n)</div>
+            <div class="theory-block">
+              <h4>Why it works</h4>
+              <p>P(1) is true. P(1) → P(2), so P(2) is true. P(2) → P(3), so P(3) is true, and so on: every domino falls. Without the base case nothing starts. Without the inductive step the chain breaks.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Strong induction</h4>
+              <p>In the inductive step you may assume <strong>all</strong> of P(1), P(2), …, P(k), not just P(k). Example: "every integer n ≥ 2 is a product of primes". If k + 1 is not prime, then k + 1 = a · b with a, b ≤ k, and both a and b already factor into primes.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">induction_dominoes.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="dom-stmt">Prove</label>
+                <select id="dom-stmt" class="terminal-select">
+                  <option value="sum">1 + 2 + … + n = n(n+1)/2</option>
+                  <option value="odd">1 + 3 + … + (2n−1) = n²</option>
+                  <option value="pow">2ⁿ ≥ n + 1</option>
+                </select>
+              </div>
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-ghost btn-sm" id="dom-base">1 · Base case</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="dom-hyp">2 · Assume P(k)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="dom-step">3 · Prove P(k+1)</button>
+                <button type="button" class="btn btn-primary btn-sm" id="dom-chain">▶ Domino effect</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="dom-reset">Reset</button>
+              </div>
+              <div class="viz-stage">
+                <div class="domino-track" id="dom-track"></div>
+              </div>
+              <div class="induct-proof" id="dom-proof"></div>
+              <div class="viz-caption" id="dom-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEY LAWS REFERENCE ==================== -->
+    <section class="ref-section" id="laws">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// AXIOMS &amp; IDENTITIES</span>
+          <h2 class="section-title">Unit 1 Key Laws</h2>
+          <p class="section-desc">The identities used most often in Set Theory and Logic proofs.</p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="ref-card">
+            <h3 class="ref-title">Inclusion–Exclusion</h3>
+            <div class="ref-formula">|A ∪ B| = |A| + |B| − |A ∩ B|</div>
+            <p class="ref-desc">Add the individual sizes, then subtract the overlap that was counted twice. Extends to n sets with alternating signs.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">De Morgan's Laws (Sets)</h3>
+            <div class="ref-formula">(A ∪ B)' = A' ∩ B'</div>
+            <p class="ref-desc">The complement of a union is the intersection of the complements, and (A ∩ B)' = A' ∪ B'.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Power Set Cardinality</h3>
+            <div class="ref-formula">|𝒫(A)| = 2^|A|</div>
+            <p class="ref-desc">Each of the n elements is either in or out of a subset, giving 2ⁿ subsets including ∅ and A.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">De Morgan's Laws (Logic)</h3>
+            <div class="ref-formula">¬(p ∧ q) ≡ ¬p ∨ ¬q</div>
+            <p class="ref-desc">The same pattern as for sets: negation flips ∧ to ∨, and ¬(p ∨ q) ≡ ¬p ∧ ¬q.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Contrapositive</h3>
+            <div class="ref-formula">p → q ≡ ¬q → ¬p</div>
+            <p class="ref-desc">An implication and its contrapositive always share a truth value. The converse q → p does not.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Cantor's Theorem</h3>
+            <div class="ref-formula">|𝒫(A)| &gt; |A|</div>
+            <p class="ref-desc">No set can be put in bijection with its power set, so there are infinitely many sizes of infinity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-center">
+        <span class="footer-brand">{ <span class="brand-math">Math</span><span class="brand-verse">Verse</span> }</span>
+        <span class="footer-copy">· Interactive Discrete Mathematics Engine</span>
+      </div>
+      <a href="#top" class="footer-link footer-top-btn">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="unit1.js"></script>
+</body>
+</html>

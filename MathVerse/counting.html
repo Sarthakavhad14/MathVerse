@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counting Principles — MathVerse</title>
+  <meta name="description" content="Unit 3 of MathVerse: sum and product rules, permutations vs combinations, Pascal's triangle identities, stars and bars, pigeonhole, inclusion–exclusion, derangements, Euler's phi, Ramsey and Turán theorems — all interactive.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar" id="top">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <svg class="brand-logo" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="11" cy="14" r="7.5" stroke="#ededef" stroke-width="1.5" stroke-opacity="0.85" />
+          <circle cx="17" cy="14" r="7.5" stroke="#8b7cf6" stroke-width="1.5" />
+          <path d="M14,7.13 A7.5,7.5 0 0,1 14,20.87 A7.5,7.5 0 0,1 14,7.13 Z" fill="#8b7cf6" fill-opacity="0.3" stroke="#8b7cf6" stroke-width="1" />
+        </svg>
+        <span class="brand-bracket">{</span>
+        <span class="brand-math">Math</span><span class="brand-verse">Verse</span>
+        <span class="brand-bracket">}</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#modules" class="nav-link">Modules</a>
+        <a href="index.html#demo" class="nav-link">Demo</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+      </nav>
+
+      <a href="index.html#demo" class="btn btn-ghost btn-sm nav-cta">Launch REPL</a>
+    </div>
+  </header>
+
+  <!-- ==================== TOPIC NAVIGATION ==================== -->
+  <nav class="topic-nav" aria-label="Unit 3 topics">
+    <div class="topic-nav-inner" id="topic-nav">
+      <a class="topic-link" href="#calculator"><span class="tl-num">3.1</span>Calculator</a>
+      <a class="topic-link" href="#sumproduct"><span class="tl-num">3.2</span>Sum &amp; Product Rule</a>
+      <a class="topic-link" href="#permcomb"><span class="tl-num">3.3</span>Perm vs Comb</a>
+      <a class="topic-link" href="#pascal"><span class="tl-num">3.4</span>Pascal &amp; Binomial</a>
+      <a class="topic-link" href="#generalized"><span class="tl-num">3.5</span>Stars &amp; Bars</a>
+      <a class="topic-link" href="#php"><span class="tl-num">3.6</span>Pigeonhole</a>
+      <a class="topic-link" href="#iecount"><span class="tl-num">3.7</span>Inclusion–Exclusion</a>
+      <a class="topic-link" href="#derange"><span class="tl-num">3.8</span>Derangements</a>
+      <a class="topic-link" href="#ramsey"><span class="tl-num">3.9</span>Ramsey &amp; Turán</a>
+      <a class="topic-link" href="#laws"><span class="tl-num">★</span>Key Formulas</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== SUBPAGE HERO ==================== -->
+    <section class="subpage-hero">
+      <div class="container">
+        <a href="index.html#modules" class="back-link">← Back to Modules</a>
+        <div class="badge-pill">
+          <span class="status-dot"></span>
+          <span>Module 03 · Unit 3 · Counting Principles</span>
+        </div>
+        <h1 class="subpage-title">Counting Principles</h1>
+        <p class="subpage-desc">
+          Counting without listing everything. Each formula is built from a picture you can play with: decision trees, rearranged tokens, Pascal's patterns, stars and bars, crossed-out grids, swapped hats and coloured graphs.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 3.1 CALCULATOR (existing workbench) ==================== -->
+    <section class="subpage-main" id="calculator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.1 COUNTING CALCULATOR</span>
+          <h2 class="section-title">nPr, nCr, Binomial &amp; Pascal at a Glance</h2>
+          <p class="section-desc">A quick calculator for the core formulas. The sections below explain where each formula comes from.</p>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">
+              <span class="terminal-filename">counting_engine.js</span>
+              <span class="terminal-state">— module active</span>
+            </div>
+            <div class="terminal-status">
+              <span class="status-indicator"></span>
+              <span class="status-label">READY</span>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="tool-layout">
+              <div class="tool-controls">
+                <div class="control-header">
+                  <span class="control-subtitle">// COUNTING PARAMETERS</span>
+                  <div class="preset-links">
+                    <span>Presets:</span>
+                    <button type="button" class="preset-btn" onclick="loadCountingPreset(5, 3)">n=5, r=3</button>
+                    <button type="button" class="preset-btn" onclick="loadCountingPreset(8, 4)">n=8, r=4</button>
+                    <button type="button" class="preset-btn" onclick="loadCountingPreset(10, 2)">n=10, r=2</button>
+                  </div>
+                </div>
+
+                <div class="input-row-grid">
+                  <div class="form-group">
+                    <label for="input-count-n" class="field-label">
+                      <span>Total Items (n)</span>
+                      <span class="field-meta">n ≥ 0</span>
+                    </label>
+                    <input type="number" id="input-count-n" class="terminal-input" min="0" max="20" value="5">
+                  </div>
+                  <div class="form-group">
+                    <label for="input-count-r" class="field-label">
+                      <span>Selected Items (r)</span>
+                      <span class="field-meta">0 ≤ r ≤ n</span>
+                    </label>
+                    <input type="number" id="input-count-r" class="terminal-input" min="0" max="20" value="3">
+                  </div>
+                </div>
+
+                <div class="counting-cards-grid">
+                  <div class="counting-stat-card active-card">
+                    <div class="stat-top">
+                      <span class="stat-label">Permutations</span>
+                      <span class="stat-formula">nPr = n! / (n-r)!</span>
+                    </div>
+                    <div class="stat-value" id="val-npr">60</div>
+                    <div class="stat-sub" id="sub-npr">Order matters · Arrangements</div>
+                  </div>
+                  <div class="counting-stat-card active-card">
+                    <div class="stat-top">
+                      <span class="stat-label">Combinations</span>
+                      <span class="stat-formula">nCr = n! / [r!(n-r)!]</span>
+                    </div>
+                    <div class="stat-value text-accent" id="val-ncr">10</div>
+                    <div class="stat-sub" id="sub-ncr">Order irrelevant · Subsets</div>
+                  </div>
+                </div>
+
+                <div class="aux-counting-section">
+                  <span class="control-subtitle">// AUXILIARY TOOLS</span>
+                  <div class="aux-grid">
+                    <div class="aux-card">
+                      <div class="aux-title">
+                        <span>Derangements !n</span>
+                        <span class="aux-badge" id="badge-derangement">!5 = 44</span>
+                      </div>
+                      <p class="aux-desc">Permutations of n items where no element stays in its original position.</p>
+                    </div>
+                    <div class="aux-card">
+                      <div class="aux-title">
+                        <span>Pigeonhole Principle</span>
+                        <span class="aux-badge">⌈N / k⌉</span>
+                      </div>
+                      <div class="php-calc">
+                        <div class="php-inputs">
+                          <input type="number" id="php-items" class="terminal-input-sm" value="13" min="1" title="Items (Pigeons)"> items in
+                          <input type="number" id="php-holes" class="terminal-input-sm" value="12" min="1" title="Boxes (Holes)"> boxes
+                          <button type="button" class="btn btn-ghost btn-xs" onclick="calcPHP()">Solve</button>
+                        </div>
+                        <div class="php-result" id="php-result-text">
+                          At least <strong class="text-accent">2</strong> items share a box.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tool-preview">
+                <div class="console-output">
+                  <div class="console-header">
+                    <span class="console-title">// BINOMIAL THEOREM EXPANSION</span>
+                    <span class="console-badge" id="binomial-badge">(x + y)⁵</span>
+                  </div>
+                  <div class="console-content">
+                    <div class="binomial-formula-rendered" id="binomial-formula"></div>
+                    <div class="console-row" style="margin-top: 10px;">
+                      <span class="c-key">Sum of Coeffs:</span>
+                      <span class="c-val" id="sum-coeffs">2⁵ = 32</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pascal-wrapper">
+                  <div class="pascal-header">
+                    <div class="pascal-title-block">
+                      <span class="pascal-tag">// PASCAL'S TRIANGLE</span>
+                      <span class="pascal-caption">Highlighted row n = <span id="pascal-n-label">5</span></span>
+                    </div>
+                    <div class="pascal-controls">
+                      <label for="pascal-depth">Rows:</label>
+                      <select id="pascal-depth" class="terminal-select" onchange="renderPascalTriangle()">
+                        <option value="6">6 rows</option>
+                        <option value="7">7 rows</option>
+                        <option value="8" selected>8 rows</option>
+                        <option value="9">9 rows</option>
+                        <option value="10">10 rows</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="pascal-pyramid" id="pascal-pyramid-container"></div>
+                  <div class="pascal-footnote">
+                    <span>Formula: <code class="code-inline">C(n, k) = C(n-1, k-1) + C(n-1, k)</code></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.2 SUM & PRODUCT RULE ==================== -->
+    <section class="concept-section" id="sumproduct">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.2 THE BASICS OF COUNTING</span>
+          <h2 class="section-title">Sum Rule &amp; Product Rule</h2>
+          <p class="section-desc">"AND" (do one step, then the next) multiplies; "OR" (pick from one group or the other) adds. A decision tree shows why.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Product rule</h4>
+              <p>If a task is done in a <strong>sequence of steps</strong>, with n₁ ways for step 1 and n₂ ways for step 2 (for each choice in step 1), then the whole task can be done in <strong>n₁ × n₂</strong> ways. Every path from the root to a leaf of the tree is one outcome.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Sum rule</h4>
+              <p>If a task can be done in <strong>one of two disjoint ways</strong> (n₁ ways OR n₂ ways, with no overlap), there are <strong>n₁ + n₂</strong> ways.</p>
+            </div>
+            <div class="formula-box">AND → multiply &nbsp;·&nbsp; OR → add<br>|A × B| = |A|·|B| &nbsp;·&nbsp; |A ∪ B| = |A| + |B| (disjoint)<br>Subtraction rule: |A ∪ B| = |A| + |B| − |A ∩ B|</div>
+            <div class="example-box"><b>CLASSIC EXAMPLES</b>• 8-bit strings: 2 × 2 × … × 2 = 2⁸ = 256<br>• Licence plate AB-1234: 26² × 10⁴<br>• Password of 6 or 7 lowercase letters: 26⁶ + 26⁷ (sum rule over the two lengths)</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">decision_tree.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="seg" id="sp-mode" role="group" aria-label="Rule">
+                <button type="button" class="seg-btn active" data-mode="product">Product rule (AND)</button>
+                <button type="button" class="seg-btn" data-mode="sum">Sum rule (OR)</button>
+              </div>
+              <div class="viz-toolbar" id="sp-product-controls">
+                <label class="field-label" for="sp-a">Shirts</label>
+                <input type="number" id="sp-a" class="terminal-input-sm" value="3" min="1" max="3">
+                <label class="field-label" for="sp-b">Pants</label>
+                <input type="number" id="sp-b" class="terminal-input-sm" value="2" min="1" max="3">
+                <label class="field-label" for="sp-c">Shoes</label>
+                <input type="number" id="sp-c" class="terminal-input-sm" value="2" min="1" max="3">
+              </div>
+              <div class="viz-toolbar" id="sp-sum-controls" hidden>
+                <label class="field-label" for="sp-x">Veg dishes</label>
+                <input type="number" id="sp-x" class="terminal-input-sm" value="4" min="0" max="8">
+                <label class="field-label" for="sp-y">Non-veg dishes</label>
+                <input type="number" id="sp-y" class="terminal-input-sm" value="3" min="0" max="8">
+              </div>
+              <div class="viz-stage">
+                <svg id="sp-svg" class="viz-svg" viewBox="0 0 460 220" role="img" aria-label="Decision tree"></svg>
+                <div class="sp-sum" id="sp-sum" hidden></div>
+              </div>
+              <div class="viz-caption" id="sp-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.3 PERMUTATIONS vs COMBINATIONS ==================== -->
+    <section class="concept-section" id="permcomb">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.3 PERMUTATIONS &amp; COMBINATIONS</span>
+          <h2 class="section-title">Choosing vs Ordering</h2>
+          <p class="section-desc">Every combination (a choice) can be put in order in r! ways. Switch "order matters" on and off to watch the count jump from C(n, r) to P(n, r).</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Permutation: order matters</h4>
+              <p>An ordered arrangement of r objects chosen from n distinct objects. First place: n choices, second: n − 1, …, r-th: n − r + 1.</p>
+            </div>
+            <div class="formula-box">P(n, r) = n(n−1)…(n−r+1) = n! / (n−r)!</div>
+            <div class="theory-block">
+              <h4>Combination: order does not matter</h4>
+              <p>An unordered selection of r objects. Each selection appears r! times among the permutations (once for every ordering), so divide by r!.</p>
+            </div>
+            <div class="formula-box">C(n, r) = P(n, r) / r! = n! / ( r! (n−r)! )</div>
+            <div class="theory-block">
+              <h4>Which one to use?</h4>
+              <ul>
+                <li><strong>Permutation:</strong> ranks, seats, passwords, President + Secretary (the roles differ)</li>
+                <li><strong>Combination:</strong> teams, committees, lottery tickets, hands of cards (only membership matters)</li>
+              </ul>
+            </div>
+            <div class="example-box"><b>GENERATING THEM (ALGORITHM)</b>The second visual lists permutations in <strong>lexicographic</strong> order: find the pivot, swap it with the next larger element, reverse the suffix. Combinations can be listed the same way as increasing r-subsets.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">perm_vs_comb.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">INTERACTIVE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <span class="field-label">n =</span>
+                <div class="seg" id="pc-n" role="group" aria-label="n">
+                  <button type="button" class="seg-btn" data-v="3">3</button>
+                  <button type="button" class="seg-btn active" data-v="4">4</button>
+                  <button type="button" class="seg-btn" data-v="5">5</button>
+                  <button type="button" class="seg-btn" data-v="6">6</button>
+                </div>
+                <span class="field-label">r =</span>
+                <div class="seg" id="pc-r" role="group" aria-label="r">
+                  <button type="button" class="seg-btn" data-v="1">1</button>
+                  <button type="button" class="seg-btn" data-v="2">2</button>
+                  <button type="button" class="seg-btn active" data-v="3">3</button>
+                  <button type="button" class="seg-btn" data-v="4">4</button>
+                </div>
+                <span class="spacer"></span>
+                <button type="button" class="switch-btn on" id="pc-order" aria-label="Order matters"><span>order matters</span><span class="switch-track"></span><span class="switch-val">ON</span></button>
+              </div>
+              <div class="pc-tokens" id="pc-tokens"></div>
+              <div class="pc-count" id="pc-count"></div>
+              <div class="viz-stage pc-stage">
+                <div class="pc-grid" id="pc-grid"></div>
+              </div>
+              <div class="viz-caption" id="pc-caption"></div>
+
+              <div class="sub-viz-title" style="margin-top:6px">
+                <span>// GENERATING PERMUTATIONS · LEXICOGRAPHIC ORDER</span>
+                <span class="viz-toolbar">
+                  <span class="seg" id="lx-n" role="group" aria-label="Lexicographic n">
+                    <button type="button" class="seg-btn" data-v="3">n=3</button>
+                    <button type="button" class="seg-btn active" data-v="4">n=4</button>
+                  </span>
+                  <button type="button" class="btn btn-primary btn-xs" id="lx-step">Next step</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="lx-play">▶ Play</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="lx-reset">Reset</button>
+                </span>
+              </div>
+              <div class="viz-stage">
+                <div class="lx-perm" id="lx-perm"></div>
+                <div class="lx-list" id="lx-list"></div>
+              </div>
+              <div class="viz-caption" id="lx-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.4 PASCAL & BINOMIAL IDENTITIES ==================== -->
+    <section class="concept-section" id="pascal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.4 BINOMIAL COEFFICIENTS &amp; IDENTITIES</span>
+          <h2 class="section-title">Patterns Hidden in Pascal's Triangle</h2>
+          <p class="section-desc">Build the triangle row by row, then pick an identity and click any entry to see it proved by the picture.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Binomial theorem</h4>
+              <p>Expanding (x + y)ⁿ means choosing x or y from each of the n brackets. The term xⁿ⁻ᵏyᵏ appears once for every way to choose which k brackets give y, i.e. C(n, k) times.</p>
+            </div>
+            <div class="formula-box">(x + y)ⁿ = Σ C(n, k) xⁿ⁻ᵏ yᵏ &nbsp;(k = 0 … n)</div>
+            <div class="theory-block">
+              <h4>Identities (each one is a mode on the right)</h4>
+              <ul>
+                <li><strong>Pascal's rule:</strong> C(n, k) = C(n−1, k−1) + C(n−1, k). Fix one person: either they are in the group or not.</li>
+                <li><strong>Symmetry:</strong> C(n, k) = C(n, n−k). Choosing who goes is the same as choosing who stays.</li>
+                <li><strong>Row sum:</strong> Σₖ C(n, k) = 2ⁿ. Put x = y = 1, or count all subsets.</li>
+                <li><strong>Hockey-stick:</strong> C(r, r) + C(r+1, r) + … + C(n, r) = C(n+1, r+1).</li>
+                <li><strong>Odd entries</strong> form the Sierpiński triangle (Lucas' theorem).</li>
+              </ul>
+            </div>
+            <div class="example-box"><b>DOUBLE COUNTING</b>Proving an identity by counting the same set in two different ways is called a <em>combinatorial proof</em>. The row-sum identity counts all subsets of an n-set by size (left side) and by the in/out choice for each element (right side).</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">pascal_identities.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">CLICK AN ENTRY</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="seg" id="px-mode" role="group" aria-label="Identity">
+                <button type="button" class="seg-btn active" data-mode="pascal">Pascal's rule</button>
+                <button type="button" class="seg-btn" data-mode="symmetry">Symmetry</button>
+                <button type="button" class="seg-btn" data-mode="rowsum">Row sum = 2ⁿ</button>
+                <button type="button" class="seg-btn" data-mode="hockey">Hockey-stick</button>
+                <button type="button" class="seg-btn" data-mode="odd">Odd entries</button>
+              </div>
+              <div class="viz-toolbar">
+                <label class="field-label" for="px-rows">Rows</label>
+                <select id="px-rows" class="terminal-select">
+                  <option value="8">8</option>
+                  <option value="11" selected>11</option>
+                  <option value="16">16</option>
+                </select>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="px-build">▶ Build row by row</button>
+              </div>
+              <div class="viz-stage">
+                <div class="px-tri" id="px-tri"></div>
+              </div>
+              <div class="viz-caption" id="px-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.5 GENERALIZED PERMUTATIONS & COMBINATIONS ==================== -->
+    <section class="concept-section" id="generalized">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.5 GENERALIZED PERMUTATIONS &amp; COMBINATIONS</span>
+          <h2 class="section-title">Repetition: Stars &amp; Bars and Multiset Words</h2>
+          <p class="section-desc">Distributing identical objects is the same as arranging stars and bars. Rearranging a word with repeated letters means dividing out the swaps nobody can see.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>The four counting situations</h4>
+            </div>
+            <table class="truth-table count-table">
+              <thead><tr><th></th><th>no repetition</th><th>repetition allowed</th></tr></thead>
+              <tbody>
+                <tr><td><strong>order matters</strong></td><td>P(n, r)</td><td>nʳ</td></tr>
+                <tr><td><strong>order ignored</strong></td><td>C(n, r)</td><td>C(n+r−1, r)</td></tr>
+              </tbody>
+            </table>
+            <div class="theory-block">
+              <h4>Stars and bars</h4>
+              <p>The number of solutions of x₁ + x₂ + … + xₖ = n in non-negative integers (n identical items into k distinct boxes) equals the number of ways to arrange n ★ and k−1 | in a row. Choose the bar positions:</p>
+            </div>
+            <div class="formula-box">C(n + k − 1, k − 1) &nbsp;·&nbsp; with every xᵢ ≥ 1: C(n − 1, k − 1)</div>
+            <div class="theory-block">
+              <h4>Permutations with indistinguishable objects</h4>
+              <p>n objects with n₁ of type 1, n₂ of type 2, …: the n! orderings over-count, because swapping identical objects changes nothing.</p>
+            </div>
+            <div class="formula-box">n! / ( n₁! · n₂! · … · nₖ! )</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">stars_and_bars.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">INTERACTIVE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="sb-n">Identical items n</label>
+                <input type="number" id="sb-n" class="terminal-input-sm" value="7" min="0" max="12">
+                <label class="field-label" for="sb-k">Boxes k</label>
+                <input type="number" id="sb-k" class="terminal-input-sm" value="3" min="2" max="6">
+                <button type="button" class="switch-btn" id="sb-atleast" aria-label="Each box at least one"><span>each ≥ 1</span><span class="switch-track"></span><span class="switch-val">OFF</span></button>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="sb-shuffle">⟳ Another arrangement</button>
+              </div>
+              <div class="viz-stage">
+                <div class="sb-row" id="sb-row"></div>
+                <div class="sb-bins" id="sb-bins"></div>
+              </div>
+              <div class="viz-caption" id="sb-caption"></div>
+
+              <div class="sub-viz-title" style="margin-top:6px"><span>// WORDS WITH REPEATED LETTERS</span></div>
+              <div class="viz-toolbar">
+                <input type="text" id="ms-word" class="terminal-input" value="MISSISSIPPI" maxlength="15" style="max-width:220px" autocomplete="off" spellcheck="false">
+                <span class="preset-links">
+                  <button type="button" class="preset-btn" data-w="MISSISSIPPI">MISSISSIPPI</button>
+                  <button type="button" class="preset-btn" data-w="BANANA">BANANA</button>
+                  <button type="button" class="preset-btn" data-w="DISCRETE">DISCRETE</button>
+                </span>
+              </div>
+              <div class="viz-stage">
+                <div class="ms-letters" id="ms-letters"></div>
+              </div>
+              <div class="viz-caption" id="ms-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.6 PIGEONHOLE (drag & drop) ==================== -->
+    <section class="concept-section" id="php">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.6 PIGEONHOLE PRINCIPLE &amp; ERDŐS–SZEKERES</span>
+          <h2 class="section-title">Try to Beat the Pigeonhole Principle</h2>
+          <p class="section-desc">Drag the balls into the boxes (or click a ball, then a box). However you place them, some box always reaches ⌈N/k⌉. Below, the same idea forces a long increasing or decreasing subsequence.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Generalized pigeonhole principle</h4>
+              <p>If N objects are placed into k boxes, then at least one box contains at least <strong>⌈N/k⌉</strong> objects. Your challenge: place them so every box has fewer. It is impossible, and the counter shows why.</p>
+            </div>
+            <div class="formula-box">Minimum N to force r objects in some box:<br>N = k(r − 1) + 1</div>
+            <div class="example-box"><b>EXAM-STYLE QUESTION</b>How many cards must be drawn from a deck to guarantee 3 of the same suit? k = 4 suits, r = 3 → N = 4·2 + 1 = <strong>9</strong>.</div>
+            <div class="theory-block">
+              <h4>Erdős–Szekeres theorem</h4>
+              <p>Every sequence of <strong>n² + 1</strong> distinct numbers contains an increasing or a decreasing subsequence of length <strong>n + 1</strong>.</p>
+              <p><strong>Proof idea:</strong> label each term with (iₖ, dₖ), the lengths of the longest increasing and decreasing subsequences ending at it. No two terms share a label. If every label were ≤ n, only n² labels would exist for n² + 1 terms, so by pigeonhole two terms would share one. Contradiction.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">pigeonhole_drag.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">DRAG &amp; DROP</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="pd-n">Balls N</label>
+                <input type="number" id="pd-n" class="terminal-input-sm" value="7" min="1" max="15">
+                <label class="field-label" for="pd-k">Boxes k</label>
+                <input type="number" id="pd-k" class="terminal-input-sm" value="3" min="1" max="8">
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="pd-auto">Spread evenly</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="pd-reset">Reset</button>
+              </div>
+              <div class="pd-tray" id="pd-tray" aria-label="Tray of balls"></div>
+              <div class="pd-boxes" id="pd-boxes"></div>
+              <div class="viz-caption" id="pd-caption"></div>
+
+              <div class="sub-viz-title" style="margin-top:6px">
+                <span>// ERDŐS–SZEKERES · 10 = 3² + 1 numbers ⇒ monotone run of length 4</span>
+                <span class="viz-toolbar">
+                  <button type="button" class="btn btn-ghost btn-xs" id="es-new">⟳ New sequence</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="es-inc">Increasing</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="es-dec">Decreasing</button>
+                </span>
+              </div>
+              <div class="viz-stage">
+                <div class="es-bars" id="es-bars"></div>
+              </div>
+              <div class="viz-caption" id="es-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.7 INCLUSION–EXCLUSION COUNTING ==================== -->
+    <section class="concept-section" id="iecount">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.7 INCLUSION–EXCLUSION IN ACTION</span>
+          <h2 class="section-title">Surveys, Primes, φ(n) and Onto Functions</h2>
+          <p class="section-desc">Three classic applications of the same principle: solve a survey Venn diagram from the inside out, sieve out multiples to count primes and Euler's φ, and count the functions that hit every output.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Counting with Venn diagrams</h4>
+              <p>For survey problems, fill the diagram <strong>from the inside out</strong>: the centre (all three) first, then the "exactly two" regions, then the "only one" regions, and finally the outside region (none).</p>
+            </div>
+            <div class="formula-box">|A∪B∪C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|<br>none = Total − |A∪B∪C|</div>
+            <div class="theory-block">
+              <h4>Primes up to n and Euler's φ</h4>
+              <p>Count the numbers ≤ N divisible by <em>none</em> of the primes p₁, …, pₜ: subtract the multiples of each prime, add back the multiples of each pair (they were removed twice), and so on.</p>
+            </div>
+            <div class="formula-box">φ(n) = n · Π (1 − 1/p) over the primes p | n<br>φ(36) = 36 · (1 − ½)(1 − ⅓) = 12</div>
+            <div class="theory-block">
+              <h4>Number of onto functions</h4>
+              <p>Functions from an m-set onto an n-set: start with all nᵐ functions, then use inclusion–exclusion to remove those that miss at least one output.</p>
+            </div>
+            <div class="formula-box">onto(m, n) = Σ (−1)ⁱ C(n, i) (n − i)ᵐ &nbsp;(i = 0 … n)</div>
+            <div class="theory-block">
+              <h4>Derangements</h4>
+              <p>The same principle counts permutations with no fixed points (next section): D(n) = n! Σ (−1)ⁱ / i!.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">inclusion_exclusion_apps.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">3 TOOLS</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="seg" id="ie3-tab" role="tablist">
+                <button type="button" class="seg-btn active" data-tab="survey">Survey solver</button>
+                <button type="button" class="seg-btn" data-tab="sieve">Primes &amp; φ(n)</button>
+                <button type="button" class="seg-btn" data-tab="onto">Onto functions</button>
+              </div>
+
+              <!-- Survey -->
+              <div class="ie3-panel" id="ie3-survey">
+                <div class="ie3-inputs">
+                  <label>Total<input type="number" id="ie3-T" class="terminal-input-sm" value="50" min="0"></label>
+                  <label>Cricket |C|<input type="number" id="ie3-c" class="terminal-input-sm" value="25" min="0"></label>
+                  <label>Football |F|<input type="number" id="ie3-f" class="terminal-input-sm" value="20" min="0"></label>
+                  <label>Basketball |B|<input type="number" id="ie3-b" class="terminal-input-sm" value="15" min="0"></label>
+                  <label>|C∩F|<input type="number" id="ie3-cf" class="terminal-input-sm" value="8" min="0"></label>
+                  <label>|C∩B|<input type="number" id="ie3-cb" class="terminal-input-sm" value="6" min="0"></label>
+                  <label>|F∩B|<input type="number" id="ie3-fb" class="terminal-input-sm" value="5" min="0"></label>
+                  <label>|C∩F∩B|<input type="number" id="ie3-cfb" class="terminal-input-sm" value="3" min="0"></label>
+                </div>
+                <div class="viz-toolbar">
+                  <button type="button" class="btn btn-primary btn-sm" id="ie3-solve">▶ Solve inside-out</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="ie3-show">Show all regions</button>
+                </div>
+                <div class="viz-stage">
+                  <svg id="ie3-svg" class="viz-svg" viewBox="0 0 420 300" role="img" aria-label="Survey Venn diagram"></svg>
+                </div>
+              </div>
+
+              <!-- Sieve / phi -->
+              <div class="ie3-panel" id="ie3-sieve" hidden>
+                <div class="viz-toolbar">
+                  <div class="seg" id="sv-mode" role="group" aria-label="Sieve mode">
+                    <button type="button" class="seg-btn active" data-mode="primes">Primes ≤ N</button>
+                    <button type="button" class="seg-btn" data-mode="phi">Euler φ(n)</button>
+                  </div>
+                  <label class="field-label" for="sv-n" id="sv-n-label">N</label>
+                  <input type="number" id="sv-n" class="terminal-input-sm" value="60" min="2" max="150">
+                  <span class="spacer"></span>
+                  <button type="button" class="btn btn-primary btn-sm" id="sv-run">▶ Sieve</button>
+                </div>
+                <div class="viz-stage">
+                  <div class="sv-legend" id="sv-legend"></div>
+                  <div class="sv-grid" id="sv-grid"></div>
+                </div>
+                <div class="ws-formula sv-formula" id="sv-formula"></div>
+              </div>
+
+              <!-- Onto -->
+              <div class="ie3-panel" id="ie3-onto" hidden>
+                <div class="viz-toolbar">
+                  <label class="field-label" for="on-m">|domain| m</label>
+                  <input type="number" id="on-m" class="terminal-input-sm" value="5" min="1" max="10">
+                  <label class="field-label" for="on-n">|codomain| n</label>
+                  <input type="number" id="on-n" class="terminal-input-sm" value="3" min="1" max="7">
+                </div>
+                <div class="viz-stage">
+                  <table class="truth-table" id="on-table" aria-label="Onto function terms"></table>
+                </div>
+                <div class="info-chips" id="on-result"></div>
+              </div>
+
+              <div class="viz-caption" id="ie3-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.8 DERANGEMENTS ==================== -->
+    <section class="concept-section" id="derange">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.8 COUNTING DERANGEMENTS</span>
+          <h2 class="section-title">The Hat-Check Problem</h2>
+          <p class="section-desc">n people leave their hats at a counter and the hats come back shuffled. In how many ways does <em>nobody</em> get their own hat back? Red marks a person who received their own hat (a fixed point).</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Derangement</h4>
+              <p>A permutation in which <strong>no element stays in its original position</strong>. The number of derangements of n objects is written D(n) or !n.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Derivation by inclusion–exclusion</h4>
+              <p>Let Aᵢ = the permutations in which person i gets their own hat. Then |Aᵢ| = (n−1)!, |Aᵢ ∩ Aⱼ| = (n−2)!, and so on. The derangements are everything outside A₁ ∪ … ∪ Aₙ:</p>
+            </div>
+            <div class="formula-box">D(n) = n! − C(n,1)(n−1)! + C(n,2)(n−2)! − …<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= n! [ 1 − 1/1! + 1/2! − 1/3! + … + (−1)ⁿ/n! ]</div>
+            <div class="theory-block">
+              <h4>Recurrence &amp; the surprise</h4>
+              <p>D(n) = (n − 1) [ D(n−1) + D(n−2) ], with D(1) = 0 and D(2) = 1. The probability that nobody gets their own hat, D(n)/n!, approaches <strong>1/e ≈ 0.3679</strong> very quickly, whether there are 10 people or 10 million.</p>
+            </div>
+            <div class="example-box"><b>VALUES</b>D(3) = 2 · D(4) = 9 · D(5) = 44 · D(6) = 265 · D(7) = 1854</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">derangements.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <span class="field-label">n =</span>
+                <div class="seg" id="dr-n" role="group" aria-label="Number of people">
+                  <button type="button" class="seg-btn" data-v="3">3</button>
+                  <button type="button" class="seg-btn active" data-v="4">4</button>
+                  <button type="button" class="seg-btn" data-v="5">5</button>
+                  <button type="button" class="seg-btn" data-v="6">6</button>
+                  <button type="button" class="seg-btn" data-v="7">7</button>
+                </div>
+              </div>
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-ghost btn-sm" id="dr-shuffle">⟳ Shuffle hats</button>
+                <button type="button" class="btn btn-primary btn-sm" id="dr-derange">Random derangement</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="dr-walk">▶ Try every arrangement</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="dr-list">List all</button>
+              </div>
+              <div class="viz-stage">
+                <div class="dr-stage" id="dr-stage">
+                  <div class="dr-people" id="dr-people"></div>
+                  <div class="dr-hats" id="dr-hats"></div>
+                </div>
+              </div>
+              <div class="info-chips" id="dr-stats"></div>
+              <div class="dr-listbox" id="dr-listbox" hidden></div>
+              <div class="viz-caption" id="dr-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3.9 RAMSEY & TURÁN ==================== -->
+    <section class="concept-section" id="ramsey">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 3.9 RAMSEY, MANTEL &amp; TURÁN</span>
+          <h2 class="section-title">Complete Disorder Is Impossible</h2>
+          <p class="section-desc">Colour every edge of K₆ red or blue and a single-coloured triangle always appears. On K₅ it can be avoided. Then see how many edges a graph can have without containing a triangle at all.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Ramsey's theorem: R(3, 3) = 6</h4>
+              <p>Among any 6 people, there are always 3 mutual friends or 3 mutual strangers. In graph language: every red/blue colouring of the edges of K₆ contains a monochromatic triangle. K₅ has a colouring with none (pentagon red, star blue), so 6 is the smallest such number.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Proof (pigeonhole inside!)</h4>
+              <ol>
+                <li>Pick a vertex v. It has 5 edges and only 2 colours, so ⌈5/2⌉ = 3 of them share a colour, say red to x, y, z.</li>
+                <li>If any edge among x, y, z is red, that edge together with v forms a red triangle.</li>
+                <li>Otherwise x, y, z are joined only by blue edges: a blue triangle. ∎</li>
+              </ol>
+            </div>
+            <div class="theory-block">
+              <h4>Mantel's &amp; Turán's theorems</h4>
+              <p><strong>Mantel:</strong> a triangle-free graph on n vertices has at most ⌊n²/4⌋ edges. The maximum is reached by the balanced complete bipartite graph.</p>
+              <p><strong>Turán:</strong> a graph with no K<sub>r+1</sub> has at most as many edges as the Turán graph T(n, r): n vertices split into r nearly-equal parts, with every edge between different parts.</p>
+            </div>
+            <div class="formula-box">ex(n, K₃) = ⌊n²/4⌋ &nbsp;·&nbsp; ex(n, K<sub>r+1</sub>) ≤ (1 − 1/r) n²/2</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">ramsey_turan.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">CLICK EDGES</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <div class="seg" id="rm-k" role="group" aria-label="Complete graph">
+                  <button type="button" class="seg-btn" data-v="5">K₅</button>
+                  <button type="button" class="seg-btn active" data-v="6">K₆</button>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="rm-random">⟳ Random colouring</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="rm-clear">Clear</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="rm-pentagon">K₅ with no triangle</button>
+                <button type="button" class="btn btn-primary btn-sm" id="rm-proof">▶ Proof on K₆</button>
+              </div>
+              <div class="viz-stage">
+                <svg id="rm-svg" class="viz-svg" viewBox="0 0 400 330" style="max-width:440px;margin:0 auto" role="img" aria-label="Ramsey edge colouring"></svg>
+              </div>
+              <div class="viz-caption" id="rm-caption"></div>
+
+              <div class="sub-viz-title" style="margin-top:6px">
+                <span>// TURÁN GRAPH T(n, r) · densest graph with no K<sub>r+1</sub></span>
+                <span class="viz-toolbar">
+                  <label class="field-label" for="tu-n">n</label>
+                  <input type="number" id="tu-n" class="terminal-input-sm" value="8" min="3" max="10">
+                  <span class="seg" id="tu-r" role="group" aria-label="r">
+                    <button type="button" class="seg-btn active" data-v="2">r=2 (Mantel)</button>
+                    <button type="button" class="seg-btn" data-v="3">r=3</button>
+                    <button type="button" class="seg-btn" data-v="4">r=4</button>
+                  </span>
+                  <button type="button" class="btn btn-ghost btn-xs" id="tu-add">+ one more edge</button>
+                </span>
+              </div>
+              <div class="viz-stage">
+                <svg id="tu-svg" class="viz-svg" viewBox="0 0 400 300" style="max-width:420px;margin:0 auto" role="img" aria-label="Turán graph"></svg>
+              </div>
+              <div class="viz-caption" id="tu-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEY FORMULAS ==================== -->
+    <section class="ref-section" id="laws">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// COMBINATORIAL IDENTITIES</span>
+          <h2 class="section-title">Unit 3 Key Formulas</h2>
+          <p class="section-desc">The formulas and theorems used most often in counting problems.</p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="ref-card">
+            <h3 class="ref-title">Permutations &amp; Combinations</h3>
+            <div class="ref-formula">P(n,r) = n!/(n−r)! · C(n,r) = P(n,r)/r!</div>
+            <p class="ref-desc">Divide by r! because every unordered selection can be ordered in r! ways.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Pascal's Recurrence</h3>
+            <div class="ref-formula">C(n, k) = C(n−1, k−1) + C(n−1, k)</div>
+            <p class="ref-desc">Every interior entry of Pascal's triangle is the sum of the two entries above it.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Binomial Theorem</h3>
+            <div class="ref-formula">(x + y)ⁿ = Σ C(n, k) xⁿ⁻ᵏ yᵏ</div>
+            <p class="ref-desc">Setting x = y = 1 gives Σ C(n, k) = 2ⁿ, the number of subsets of an n-element set.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Stars and Bars</h3>
+            <div class="ref-formula">C(n + k − 1, k − 1)</div>
+            <p class="ref-desc">Non-negative integer solutions of x₁ + … + xₖ = n, i.e. combinations with repetition.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Generalized Pigeonhole</h3>
+            <div class="ref-formula">some box ≥ ⌈N / k⌉</div>
+            <p class="ref-desc">N = k(r−1) + 1 objects are needed to force r objects into one box.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Derangements</h3>
+            <div class="ref-formula">D(n) = n! Σ (−1)ⁱ / i! ≈ n!/e</div>
+            <p class="ref-desc">Permutations with no fixed point, obtained from inclusion–exclusion over the "fixed" events.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-center">
+        <span class="footer-brand">{ <span class="brand-math">Math</span><span class="brand-verse">Verse</span> }</span>
+        <span class="footer-copy">· Interactive Discrete Mathematics Engine</span>
+      </div>
+      <a href="#top" class="footer-link footer-top-btn">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="unit3.js"></script>
+</body>
+</html>

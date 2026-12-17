@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Relations &amp; Functions — MathVerse</title>
+  <meta name="description" content="Unit 2 of MathVerse: relation properties on live digraphs, closures, Warshall's algorithm, equivalence classes, Hasse diagrams, lattices, functions, composition and the pigeonhole principle.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar" id="top">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <svg class="brand-logo" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="11" cy="14" r="7.5" stroke="#ededef" stroke-width="1.5" stroke-opacity="0.85" />
+          <circle cx="17" cy="14" r="7.5" stroke="#8b7cf6" stroke-width="1.5" />
+          <path d="M14,7.13 A7.5,7.5 0 0,1 14,20.87 A7.5,7.5 0 0,1 14,7.13 Z" fill="#8b7cf6" fill-opacity="0.3" stroke="#8b7cf6" stroke-width="1" />
+        </svg>
+        <span class="brand-bracket">{</span>
+        <span class="brand-math">Math</span><span class="brand-verse">Verse</span>
+        <span class="brand-bracket">}</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#modules" class="nav-link">Modules</a>
+        <a href="index.html#demo" class="nav-link">Demo</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+      </nav>
+
+      <a href="index.html#demo" class="btn btn-ghost btn-sm nav-cta">Launch REPL</a>
+    </div>
+  </header>
+
+  <!-- ==================== TOPIC NAVIGATION ==================== -->
+  <nav class="topic-nav" aria-label="Unit 2 topics">
+    <div class="topic-nav-inner" id="topic-nav">
+      <a class="topic-link" href="#analyzer"><span class="tl-num">2.1</span>Relation Properties</a>
+      <a class="topic-link" href="#closures"><span class="tl-num">2.2</span>Closures</a>
+      <a class="topic-link" href="#warshall"><span class="tl-num">2.3</span>Warshall's Algorithm</a>
+      <a class="topic-link" href="#equivalence"><span class="tl-num">2.4</span>Equivalence &amp; Partitions</a>
+      <a class="topic-link" href="#hasse"><span class="tl-num">2.5</span>POSET &amp; Hasse</a>
+      <a class="topic-link" href="#lattice"><span class="tl-num">2.6</span>Lattices</a>
+      <a class="topic-link" href="#functions"><span class="tl-num">2.7</span>Functions</a>
+      <a class="topic-link" href="#composition"><span class="tl-num">2.8</span>Composition &amp; Inverse</a>
+      <a class="topic-link" href="#pigeonhole"><span class="tl-num">2.9</span>Pigeonhole</a>
+      <a class="topic-link" href="#laws"><span class="tl-num">★</span>Key Laws</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== SUBPAGE HERO ==================== -->
+    <section class="subpage-hero">
+      <div class="container">
+        <a href="index.html#modules" class="back-link">← Back to Modules</a>
+        <div class="badge-pill">
+          <span class="status-dot"></span>
+          <span>Module 02 · Unit 2 · Relations &amp; Functions</span>
+        </div>
+        <h1 class="subpage-title">Relations &amp; Functions</h1>
+        <p class="subpage-desc">
+          Relations drawn as live directed graphs, closures built by Warshall's algorithm, Hasse diagrams generated from your own input, lattices, and functions shown as arrows between sets. Every concept comes with a visual explanation.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2.1 RELATION ANALYZER ==================== -->
+    <section class="subpage-main" id="analyzer">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.1 RELATIONS &amp; THEIR PROPERTIES</span>
+          <h2 class="section-title">Relation Analyzer + Live Digraph</h2>
+          <p class="section-desc">A relation R on A is a subset of A × A. Type R or draw it on the graph. All 8 properties are checked instantly, and selecting a property (or a property card) makes the graph show <em>why</em> it passes or fails.</p>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-bar">
+            <div class="terminal-dots">
+              <span class="dot dot-red"></span>
+              <span class="dot dot-yellow"></span>
+              <span class="dot dot-green"></span>
+            </div>
+            <div class="terminal-title">
+              <span class="terminal-filename">relations_engine.js</span>
+              <span class="terminal-state">— module active</span>
+            </div>
+            <div class="terminal-status">
+              <span class="status-indicator"></span>
+              <span class="status-label">READY</span>
+            </div>
+          </div>
+
+          <div class="terminal-body">
+            <div class="tool-layout">
+              <!-- Controls Column -->
+              <div class="tool-controls">
+                <div class="control-header">
+                  <span class="control-subtitle">// RELATION DEFINITION</span>
+                  <div class="preset-links">
+                    <span>Presets:</span>
+                    <button type="button" class="preset-btn" onclick="loadRelPreset('equiv')">Equivalence</button>
+                    <button type="button" class="preset-btn" onclick="loadRelPreset('poset')">POSET (≤)</button>
+                    <button type="button" class="preset-btn" onclick="loadRelPreset('identity')">Identity</button>
+                    <button type="button" class="preset-btn" onclick="loadRelPreset('function')">Function</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-rel-set" class="field-label">
+                    <span>Underlying Set A</span>
+                    <span class="field-meta" id="rel-set-cardinality">|A| = 3</span>
+                  </label>
+                  <input type="text" id="input-rel-set" class="terminal-input" value="1, 2, 3" placeholder="e.g. 1, 2, 3" autocomplete="off" spellcheck="false">
+                </div>
+
+                <div class="form-group">
+                  <label for="input-rel-pairs" class="field-label">
+                    <span>Relation R (Ordered Pairs)</span>
+                    <span class="field-meta" id="rel-pairs-count">|R| = 5</span>
+                  </label>
+                  <textarea id="input-rel-pairs" class="terminal-input textarea-input" rows="3" placeholder="(1,1), (1,2), (2,1), (2,2), (3,3)" autocomplete="off" spellcheck="false">(1,1), (1,2), (2,1), (2,2), (3,3)</textarea>
+                  <span class="input-helper">Format: (x, y) pairs separated by commas. Numbers or characters supported.</span>
+                </div>
+
+                <div class="action-btn-row">
+                  <button type="button" class="btn btn-primary btn-block" onclick="analyzeRelation()">
+                    Evaluate Properties &amp; Classify
+                  </button>
+                </div>
+
+                <div class="matrix-card">
+                  <div class="matrix-header">
+                    <span class="control-subtitle">// RELATION MATRIX MR</span>
+                    <span class="matrix-dim" id="matrix-dim">3 × 3</span>
+                  </div>
+                  <div class="matrix-container" id="relation-matrix-view"></div>
+                </div>
+              </div>
+
+              <!-- Verification Checks Column -->
+              <div class="tool-preview">
+                <div class="checks-header">
+                  <span class="control-subtitle">// 8 PROPERTY CHECKS · click a card</span>
+                  <span class="overall-badge" id="relation-summary-badge">EQUIVALENCE RELATION</span>
+                </div>
+
+                <div class="checks-grid clickable-checks" id="checks-grid"></div>
+
+                <div class="console-output">
+                  <div class="console-header">
+                    <span class="console-title">// STRUCTURAL DEDUCTION</span>
+                    <span class="console-badge" id="deduction-badge">PARTITION READY</span>
+                  </div>
+                  <div class="console-content" id="relation-details-content"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live digraph of R -->
+            <div class="digraph-panel">
+              <div class="digraph-stage">
+                <div class="sub-viz-title"><span>// DIRECTED GRAPH OF R · click a node, then another node, to add/remove that arrow</span></div>
+                <svg id="rel-graph" class="viz-svg digraph-svg" viewBox="0 0 460 330" role="img" aria-label="Directed graph of the relation"></svg>
+              </div>
+              <div class="digraph-side">
+                <span class="control-subtitle">// SHOW ME WHY</span>
+                <div class="seg seg-vertical" id="rel-graph-mode" role="group" aria-label="Property focus">
+                  <button type="button" class="seg-btn active" data-mode="none">Plain graph</button>
+                  <button type="button" class="seg-btn" data-mode="reflexive">Reflexive</button>
+                  <button type="button" class="seg-btn" data-mode="irreflexive">Irreflexive</button>
+                  <button type="button" class="seg-btn" data-mode="symmetric">Symmetric</button>
+                  <button type="button" class="seg-btn" data-mode="antisymmetric">Anti-symmetric</button>
+                  <button type="button" class="seg-btn" data-mode="transitive">Transitive</button>
+                </div>
+                <div class="viz-caption" id="rel-graph-caption"></div>
+                <div class="legend-row">
+                  <span><i class="sw sw-1"></i>satisfies</span>
+                  <span><i class="sw sw-3"></i>violates / missing</span>
+                  <span><i class="sw sw-2"></i>path being checked</span>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="rel-graph-clear">Clear all arrows</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini theory: representations + n-ary -->
+        <div class="mini-theory-grid">
+          <div class="theory-panel">
+            <div class="theory-block">
+              <h4>Three ways to represent R</h4>
+              <p><strong>Set of pairs:</strong> R = {(1,2), (2,3)}. <strong>Matrix M<sub>R</sub>:</strong> entry m<sub>ij</sub> = 1 if (a<sub>i</sub>, a<sub>j</sub>) ∈ R. <strong>Digraph:</strong> an arrow a → b for each pair. All three above show the <em>same</em> relation.</p>
+            </div>
+          </div>
+          <div class="theory-panel">
+            <div class="theory-block">
+              <h4>Reading properties off the picture</h4>
+              <ul>
+                <li><strong>Reflexive:</strong> loop on every node · matrix diagonal all 1</li>
+                <li><strong>Symmetric:</strong> every arrow has a return arrow · M = Mᵀ</li>
+                <li><strong>Anti-symmetric:</strong> no two-way arrows between different nodes</li>
+                <li><strong>Transitive:</strong> every 2-step path x→y→z has a shortcut x→z</li>
+              </ul>
+            </div>
+          </div>
+          <div class="theory-panel">
+            <div class="theory-block">
+              <h4>n-ary relations &amp; databases</h4>
+              <p>An n-ary relation is a subset of A₁ × A₂ × … × Aₙ, i.e. a set of n-tuples. A database table is exactly this:</p>
+            </div>
+            <table class="truth-table nary-table">
+              <thead><tr><th>Name</th><th>Roll</th><th>Branch</th></tr></thead>
+              <tbody>
+                <tr><td>Asha</td><td>11</td><td>CSE</td></tr>
+                <tr><td>Ravi</td><td>27</td><td>IT</td></tr>
+                <tr><td>Meera</td><td>46</td><td>CSE</td></tr>
+              </tbody>
+            </table>
+            <div class="theory-block"><p><strong>Selection</strong> σ<sub>Branch=CSE</sub> keeps rows. <strong>Projection</strong> π<sub>Name</sub> keeps columns. <strong>Join</strong> combines tables on a shared field. This is the foundation of SQL.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.2 CLOSURES ==================== -->
+    <section class="concept-section" id="closures">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.2 CLOSURES OF RELATIONS</span>
+          <h2 class="section-title">Adding the Fewest Arrows to Gain a Property</h2>
+          <p class="section-desc">The closure of R with respect to a property P is the <strong>smallest</strong> relation that contains R and has P. Green arrows are the ones that had to be added.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Three closures</h4>
+              <ul>
+                <li><strong>Reflexive closure:</strong> R ∪ Δ, where Δ = {(a, a) | a ∈ A}. Add every missing loop.</li>
+                <li><strong>Symmetric closure:</strong> R ∪ R⁻¹, where R⁻¹ = {(b, a) | (a, b) ∈ R}. Add every missing return arrow.</li>
+                <li><strong>Transitive closure R*:</strong> add (a, b) whenever there is a path of <em>any</em> length from a to b.</li>
+              </ul>
+            </div>
+            <div class="formula-box">R* = R ∪ R² ∪ R³ ∪ … ∪ Rⁿ<br>(Rᵏ = pairs joined by a path of length k)</div>
+            <div class="theory-block">
+              <h4>Why "smallest"?</h4>
+              <p>Adding <em>every</em> pair would trivially give any property. The closure adds only the arrows that are forced. Each green arrow is there because some rule required it.</p>
+            </div>
+            <div class="example-box"><b>REAL-WORLD MEANING</b>If R = "there is a direct flight from x to y", then the transitive closure R* = "you can reach y from x with any number of flights".</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">closures.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">LIVE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="input-row-grid">
+                <div class="form-group">
+                  <label class="field-label" for="cl-set"><span>Set A</span></label>
+                  <input type="text" id="cl-set" class="terminal-input" value="1, 2, 3, 4" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="form-group">
+                  <label class="field-label" for="cl-pairs"><span>Relation R</span></label>
+                  <input type="text" id="cl-pairs" class="terminal-input" value="(1,2), (2,3), (3,4), (2,1)" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div class="seg" id="cl-mode" role="group" aria-label="Closure type">
+                <button type="button" class="seg-btn active" data-mode="reflexive">Reflexive closure</button>
+                <button type="button" class="seg-btn" data-mode="symmetric">Symmetric closure</button>
+                <button type="button" class="seg-btn" data-mode="transitive">Transitive closure</button>
+              </div>
+              <div class="viz-stage">
+                <svg id="cl-graph" class="viz-svg digraph-svg" viewBox="0 0 460 330" role="img" aria-label="Closure digraph"></svg>
+              </div>
+              <div class="legend-row">
+                <span><i class="sw sw-acc"></i>original R</span>
+                <span><i class="sw sw-1"></i>added by closure</span>
+              </div>
+              <div class="viz-caption" id="cl-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.3 WARSHALL ==================== -->
+    <section class="concept-section" id="warshall">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.3 TRANSITIVE CLOSURE · WARSHALL'S ALGORITHM</span>
+          <h2 class="section-title">Discovering Paths, One Vertex at a Time</h2>
+          <p class="section-desc">Warshall lets each vertex k act as a "bridge" in turn. Whenever i reaches k and k reaches j, the cell (i, j) flips from 0 to 1 and a new arrow appears in the graph.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Idea</h4>
+              <p>W₀ = M<sub>R</sub>. In round k, we allow paths that pass through vertices 1 … k only. A pair (i, j) becomes reachable if it already was, <strong>or</strong> if i → k and k → j are both reachable.</p>
+            </div>
+            <div class="formula-box">W<sub>k</sub>[i][j] = W<sub>k−1</sub>[i][j] ∨ ( W<sub>k−1</sub>[i][k] ∧ W<sub>k−1</sub>[k][j] )</div>
+            <div class="theory-block">
+              <h4>Shortcut for hand calculation</h4>
+              <ol>
+                <li>Look at <strong>column k</strong>: note the rows i that have a 1.</li>
+                <li>Look at <strong>row k</strong>: note the columns j that have a 1.</li>
+                <li>Put a 1 at every (i, j) combination. The highlighted row and column on the right show exactly this.</li>
+              </ol>
+            </div>
+            <div class="theory-block">
+              <h4>Complexity</h4>
+              <p>Three nested loops over k, i, j give <strong>O(n³)</strong>. That is much faster than computing R ∪ R² ∪ … ∪ Rⁿ with matrix products, which takes O(n⁴).</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">warshall.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="input-row-grid">
+                <div class="form-group">
+                  <label class="field-label" for="ws-set"><span>Vertices (max 6)</span></label>
+                  <input type="text" id="ws-set" class="terminal-input" value="1, 2, 3, 4" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="form-group">
+                  <label class="field-label" for="ws-pairs"><span>Relation R</span></label>
+                  <input type="text" id="ws-pairs" class="terminal-input" value="(1,2), (2,3), (3,1), (3,4)" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-primary btn-sm" id="ws-step">Step cell →</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ws-nextk">Finish k ⇥</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ws-play">▶ Play</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ws-reset">Reset</button>
+              </div>
+              <div class="warshall-grid">
+                <div class="viz-stage">
+                  <div class="sub-viz-title"><span id="ws-title">// W₀ = M<sub>R</sub></span></div>
+                  <table class="ws-table" id="ws-matrix" aria-label="Warshall matrix"></table>
+                </div>
+                <div class="viz-stage">
+                  <svg id="ws-graph" class="viz-svg digraph-svg" viewBox="0 0 460 330" role="img" aria-label="Warshall digraph"></svg>
+                </div>
+              </div>
+              <div class="ws-formula" id="ws-formula"></div>
+              <div class="viz-caption" id="ws-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.4 EQUIVALENCE & PARTITIONS ==================== -->
+    <section class="concept-section" id="equivalence">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.4 EQUIVALENCE RELATIONS &amp; PARTITIONS</span>
+          <h2 class="section-title">Classes, Partitions and Block Matrices</h2>
+          <p class="section-desc">The relation a ≡ b (mod n) on {1, …, 12} sorts every number into a class. Reorder the matrix by class and the relation turns into solid blocks on the diagonal.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Equivalence relation</h4>
+              <p>A relation that is <strong>reflexive, symmetric and transitive</strong>. It captures "being the same in some respect": same remainder, same birthday month, same branch.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Equivalence class</h4>
+              <p>[a] = { x | x R a } is the set of everything related to a. Any member can serve as the representative: [1] = [4] = [7] when n = 3.</p>
+            </div>
+            <div class="formula-box">Fundamental theorem:<br>equivalence relations on A ⟷ partitions of A</div>
+            <div class="theory-block">
+              <h4>Partition</h4>
+              <p>A collection of non-empty, <strong>pairwise disjoint</strong> subsets whose union is A. The classes of an equivalence relation always form a partition (the quotient set A/R), and every partition defines an equivalence relation: "x R y ⇔ x and y are in the same block".</p>
+            </div>
+            <div class="example-box"><b>SEE THE PROPERTIES IN THE MATRIX</b>Reflexive → full diagonal. Symmetric → mirror image across the diagonal. Transitive → each block is completely filled, never partly.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">equivalence_classes.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">INTERACTIVE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <span class="field-label">a ≡ b (mod n), n =</span>
+                <div class="seg" id="eqv-mod" role="group" aria-label="Modulus">
+                  <button type="button" class="seg-btn" data-n="1">1</button>
+                  <button type="button" class="seg-btn" data-n="2">2</button>
+                  <button type="button" class="seg-btn active" data-n="3">3</button>
+                  <button type="button" class="seg-btn" data-n="4">4</button>
+                  <button type="button" class="seg-btn" data-n="5">5</button>
+                  <button type="button" class="seg-btn" data-n="6">6</button>
+                </div>
+                <span class="spacer"></span>
+                <div class="seg" id="eqv-order" role="group" aria-label="Matrix order">
+                  <button type="button" class="seg-btn" data-order="natural">Natural order</button>
+                  <button type="button" class="seg-btn active" data-order="class">Group by class</button>
+                </div>
+              </div>
+              <div class="eq-bins" id="eqv-bins"></div>
+              <div class="viz-stage eq-matrix-stage">
+                <table class="eq-matrix" id="eqv-matrix" aria-label="Equivalence relation matrix"></table>
+              </div>
+              <div class="viz-caption" id="eqv-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.5 POSET & HASSE ==================== -->
+    <section class="concept-section" id="hasse">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.5 PARTIAL ORDERINGS &amp; HASSE DIAGRAMS</span>
+          <h2 class="section-title">From Relation to Hasse Diagram</h2>
+          <p class="section-desc">Enter a partial order and watch it simplify: drop the loops, drop the transitive shortcuts, drop the arrowheads. Then click two elements to test whether they are comparable.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Partial order (POSET)</h4>
+              <p>A relation ≼ that is <strong>reflexive, anti-symmetric and transitive</strong>. Examples: ≤ on numbers, "divides" ( | ) on positive integers, ⊆ on sets.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Building the Hasse diagram</h4>
+              <ol>
+                <li>Remove the <strong>loops</strong>; reflexivity is understood.</li>
+                <li>Remove every edge implied by <strong>transitivity</strong>, keeping only <em>covering</em> pairs (b covers a if a ≺ b with nothing in between).</li>
+                <li>Draw every edge pointing <strong>upward</strong> and remove the arrowheads.</li>
+              </ol>
+            </div>
+            <div class="theory-block">
+              <h4>Vocabulary</h4>
+              <ul>
+                <li><strong>Comparable:</strong> a ≼ b or b ≼ a. Otherwise incomparable (e.g. 2 and 3 under "divides").</li>
+                <li><strong>Minimal / maximal:</strong> nothing strictly below / above it. <strong>Least / greatest:</strong> below / above <em>everything</em> (at most one exists).</li>
+                <li><strong>Chain:</strong> every pair is comparable (an upward path). <strong>Antichain:</strong> no pair is comparable.</li>
+                <li><strong>Total order:</strong> the whole set is one chain.</li>
+              </ul>
+            </div>
+            <div class="example-box"><b>DILWORTH'S THEOREM</b>The size of the largest antichain equals the minimum number of chains needed to cover the whole POSET.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">hasse_builder.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">CLICK 2 NODES</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="seg" id="hs-mode" role="group" aria-label="Order type">
+                <button type="button" class="seg-btn active" data-mode="div">Divisibility ( a | b )</button>
+                <button type="button" class="seg-btn" data-mode="custom">Custom relation</button>
+              </div>
+              <div class="form-group" id="hs-div-group">
+                <label class="field-label" for="hs-nums"><span>Positive integers (max 12)</span></label>
+                <input type="text" id="hs-nums" class="terminal-input" value="2, 3, 4, 5, 6, 12, 15" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="input-row-grid" id="hs-custom-group" hidden>
+                <div class="form-group">
+                  <label class="field-label" for="hs-els"><span>Elements</span></label>
+                  <input type="text" id="hs-els" class="terminal-input" value="a, b, c, d, e" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="form-group">
+                  <label class="field-label" for="hs-pairs"><span>(x, y) means x ≼ y</span></label>
+                  <input type="text" id="hs-pairs" class="terminal-input" value="(a,b), (a,c), (b,d), (c,d), (d,e)" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-primary btn-sm" id="hs-build">▶ Build step by step</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="hs-chain">Longest chain</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="hs-anti">Largest antichain</button>
+                <span class="spacer"></span>
+                <span class="step-pill" id="hs-stage">Hasse diagram</span>
+              </div>
+              <div class="expr-error" id="hs-error"></div>
+              <div class="viz-stage">
+                <svg id="hs-svg" class="viz-svg" viewBox="0 0 460 300" role="img" aria-label="Hasse diagram"></svg>
+              </div>
+              <div class="info-chips" id="hs-info"></div>
+              <div class="viz-caption" id="hs-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.6 LATTICES ==================== -->
+    <section class="concept-section" id="lattice">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.6 LATTICES</span>
+          <h2 class="section-title">Meet (GLB) and Join (LUB)</h2>
+          <p class="section-desc">Click any two elements. The animation collects their common upper bounds and picks the least one (the join), then collects their common lower bounds and picks the greatest one (the meet).</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Bounds</h4>
+              <ul>
+                <li><strong>Upper bound</strong> of a and b: any u with a ≼ u and b ≼ u (anything above both).</li>
+                <li><strong>LUB / join a ∨ b:</strong> the <em>least</em> of all upper bounds.</li>
+                <li><strong>Lower bound:</strong> any l with l ≼ a and l ≼ b. <strong>GLB / meet a ∧ b:</strong> the <em>greatest</em> of them.</li>
+              </ul>
+            </div>
+            <div class="formula-box">Lattice ⇔ every pair has BOTH a ∨ b and a ∧ b</div>
+            <div class="theory-block">
+              <h4>Familiar lattices</h4>
+              <ul>
+                <li>Divisors of n under | : a ∨ b = lcm(a, b), a ∧ b = gcd(a, b)</li>
+                <li>𝒫(S) under ⊆ : A ∨ B = A ∪ B, A ∧ B = A ∩ B</li>
+                <li>Any chain (total order): a ∨ b = max, a ∧ b = min</li>
+              </ul>
+            </div>
+            <div class="theory-block">
+              <h4>When it fails</h4>
+              <p>In the <strong>"bow-tie"</strong> example, a and b have two upper bounds, c and d, but c and d are incomparable, so there is no <em>least</em> one. No LUB means it is not a lattice.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">lattice.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">CLICK 2 NODES</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <div class="seg" id="lt-preset" role="group" aria-label="Lattice preset">
+                  <button type="button" class="seg-btn" data-p="d12">D₁₂</button>
+                  <button type="button" class="seg-btn active" data-p="d30">D₃₀</button>
+                  <button type="button" class="seg-btn" data-p="d36">D₃₆</button>
+                  <button type="button" class="seg-btn" data-p="sub">𝒫({a,b,c})</button>
+                  <button type="button" class="seg-btn" data-p="bow">Bow-tie ✗</button>
+                </div>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="lt-random">▶ Random pair</button>
+              </div>
+              <div class="verdict-row" id="lt-badge"></div>
+              <div class="viz-stage">
+                <svg id="lt-svg" class="viz-svg" viewBox="0 0 460 300" role="img" aria-label="Lattice Hasse diagram"></svg>
+              </div>
+              <div class="legend-row">
+                <span><i class="sw sw-acc"></i>chosen a, b</span>
+                <span><i class="sw sw-2"></i>upper bounds</span>
+                <span><i class="sw sw-1"></i>LUB (join)</span>
+                <span><i class="sw sw-blue"></i>lower bounds / GLB (meet)</span>
+              </div>
+              <div class="viz-caption" id="lt-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.7 FUNCTIONS ==================== -->
+    <section class="concept-section" id="functions">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.7 FUNCTIONS</span>
+          <h2 class="section-title">Injective, Surjective, Bijective, and More</h2>
+          <p class="section-desc">Every element of the domain sends one arrow into the codomain. Collisions (two inputs, one output) and uncovered outputs light up. Click a domain node and then a codomain node to draw your own arrows.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Function f : A → B</h4>
+              <p>Assigns to <strong>every</strong> a ∈ A <strong>exactly one</strong> f(a) ∈ B. A is the domain, B the codomain, and the set of outputs actually hit is the <strong>range</strong> (image).</p>
+            </div>
+            <div class="theory-block">
+              <h4>Types (read them from the arrows)</h4>
+              <ul>
+                <li><strong>Injective (one-to-one):</strong> no two arrows land on the same output. f(a₁) = f(a₂) ⇒ a₁ = a₂.</li>
+                <li><strong>Surjective (onto):</strong> every output receives at least one arrow. Range = codomain.</li>
+                <li><strong>Bijective:</strong> both. A perfect pairing, which is exactly when f has an <strong>inverse</strong>.</li>
+                <li><strong>Identity</strong> f(x) = x · <strong>Constant</strong> f(x) = c for all x.</li>
+                <li><strong>Partial function:</strong> some inputs have no arrow at all (e.g. f(x) = 1/x is undefined at 0).</li>
+              </ul>
+            </div>
+            <div class="formula-box">|A| &gt; |B| ⇒ not injective (pigeonhole)<br>|A| &lt; |B| ⇒ not surjective<br>finite, |A| = |B|: injective ⇔ surjective</div>
+            <div class="example-box"><b>TRY THE INVERSE BUTTON</b>Reversing every arrow gives f⁻¹. It is a function only when f is bijective. A collision becomes one input with two outputs, and an uncovered output becomes an input with no arrow.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">function_mapper.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">EDITABLE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="seg" id="fn-preset" role="group" aria-label="Function preset">
+                <button type="button" class="seg-btn active" data-p="injective">Injective</button>
+                <button type="button" class="seg-btn" data-p="surjective">Surjective</button>
+                <button type="button" class="seg-btn" data-p="bijective">Bijective</button>
+                <button type="button" class="seg-btn" data-p="neither">Neither</button>
+                <button type="button" class="seg-btn" data-p="identity">Identity</button>
+                <button type="button" class="seg-btn" data-p="constant">Constant</button>
+                <button type="button" class="seg-btn" data-p="partial">Partial</button>
+                <button type="button" class="seg-btn" data-p="notfunc">Not a function</button>
+              </div>
+              <div class="viz-toolbar">
+                <span class="field-label">|A|</span>
+                <button type="button" class="btn btn-ghost btn-xs" id="fn-a-minus">−</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="fn-a-plus">+</button>
+                <span class="field-label">|B|</span>
+                <button type="button" class="btn btn-ghost btn-xs" id="fn-b-minus">−</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="fn-b-plus">+</button>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="fn-replay">▶ Replay arrows</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="fn-inverse">⇄ Show f⁻¹</button>
+              </div>
+              <div class="verdict-row" id="fn-badges"></div>
+              <div class="viz-stage">
+                <svg id="fn-svg" class="viz-svg" viewBox="0 0 460 300" role="img" aria-label="Function arrow diagram"></svg>
+              </div>
+              <div class="viz-caption" id="fn-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.8 COMPOSITION ==================== -->
+    <section class="concept-section" id="composition">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.8 COMPOSITION &amp; INVERSE FUNCTIONS</span>
+          <h2 class="section-title">g ∘ f: Follow the Arrows Twice</h2>
+          <p class="section-desc">To compute (g ∘ f)(x), first apply f, then apply g to the result. The trace follows each element through both functions and records the combined result.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Definition</h4>
+              <p>For f : A → B and g : B → C, the composition g ∘ f : A → C is defined by <strong>(g ∘ f)(x) = g(f(x))</strong>. The codomain of f must match the domain of g. Read it right to left: f acts first.</p>
+            </div>
+            <div class="formula-box">(g ∘ f)(x) = g( f(x) )<br>h ∘ (g ∘ f) = (h ∘ g) ∘ f &nbsp;&nbsp;(associative)<br>g ∘ f ≠ f ∘ g &nbsp;in general</div>
+            <div class="theory-block">
+              <h4>Properties carry through</h4>
+              <ul>
+                <li>f, g injective ⇒ g ∘ f injective</li>
+                <li>f, g surjective ⇒ g ∘ f surjective</li>
+                <li>f, g bijective ⇒ g ∘ f bijective, with (g ∘ f)⁻¹ = f⁻¹ ∘ g⁻¹</li>
+              </ul>
+            </div>
+            <div class="theory-block">
+              <h4>Inverse function</h4>
+              <p>If f is bijective, f⁻¹ : B → A undoes it: f⁻¹(f(x)) = x and f(f⁻¹(y)) = y, so f⁻¹ ∘ f = id<sub>A</sub>. Example: f(x) = 2x + 3 has inverse f⁻¹(y) = (y − 3)/2.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">composition.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-primary btn-sm" id="cp-trace">▶ Trace g ∘ f</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cp-rand-f">⟳ Random f</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="cp-rand-g">⟳ Random g</button>
+              </div>
+              <div class="viz-stage">
+                <svg id="cp-svg" class="viz-svg" viewBox="0 0 460 280" role="img" aria-label="Composition diagram"></svg>
+              </div>
+              <div class="warshall-grid">
+                <div class="viz-stage">
+                  <table class="truth-table" id="cp-table" aria-label="Composition table"></table>
+                </div>
+                <div class="verdict-row verdict-col" id="cp-badges"></div>
+              </div>
+              <div class="viz-caption" id="cp-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.9 PIGEONHOLE ==================== -->
+    <section class="concept-section" id="pigeonhole">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 2.9 THE PIGEONHOLE PRINCIPLE</span>
+          <h2 class="section-title">More Pigeons Than Holes</h2>
+          <p class="section-desc">Drop N items into k boxes. Even with the most even spreading possible, some box must end up with at least ⌈N / k⌉ items.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Basic form</h4>
+              <p>If <strong>k + 1</strong> or more objects are placed into <strong>k</strong> boxes, at least one box contains two or more objects.</p>
+            </div>
+            <div class="formula-box">Generalized: N objects, k boxes<br>⇒ some box holds ≥ ⌈N / k⌉ objects</div>
+            <div class="theory-block">
+              <h4>Proof (by contradiction)</h4>
+              <p>Suppose every box held at most ⌈N/k⌉ − 1 objects. Since ⌈N/k⌉ − 1 &lt; N/k, the total would be at most k(⌈N/k⌉ − 1) &lt; k · N/k = N. That is fewer than N objects, a contradiction. ∎</p>
+            </div>
+            <div class="theory-block">
+              <h4>Applications</h4>
+              <ul>
+                <li>Among 13 people, two share a birth month (13 &gt; 12).</li>
+                <li>Among 367 people, two share a birthday.</li>
+                <li>Pick any 5 integers: two have the same remainder mod 4.</li>
+                <li>A function f : A → B with |A| &gt; |B| cannot be injective.</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">pigeonhole.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="ph-n">Items N</label>
+                <input type="number" id="ph-n" class="terminal-input-sm" value="13" min="1" max="60">
+                <label class="field-label" for="ph-k">Boxes k</label>
+                <input type="number" id="ph-k" class="terminal-input-sm" value="12" min="1" max="12">
+                <div class="seg" id="ph-mode" role="group" aria-label="Drop mode">
+                  <button type="button" class="seg-btn active" data-mode="even">Most even</button>
+                  <button type="button" class="seg-btn" data-mode="random">Random</button>
+                </div>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="ph-play">▶ Drop items</button>
+              </div>
+              <div class="viz-stage">
+                <div class="ph-boxes" id="ph-boxes"></div>
+              </div>
+              <div class="viz-caption" id="ph-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEY LAWS ==================== -->
+    <section class="ref-section" id="laws">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// PROPERTY DEFINITIONS</span>
+          <h2 class="section-title">Unit 2 Key Results</h2>
+          <p class="section-desc">The definitions and theorems used most often in Relations &amp; Functions problems.</p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="ref-card">
+            <h3 class="ref-title">Equivalence Relation</h3>
+            <div class="ref-formula">Reflexive ∧ Symmetric ∧ Transitive</div>
+            <p class="ref-desc">Partitions A into disjoint classes [x] = { y | (x, y) ∈ R }. The set of classes is the quotient set A/R.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Partial Order (POSET)</h3>
+            <div class="ref-formula">Reflexive ∧ Anti-Symmetric ∧ Transitive</div>
+            <p class="ref-desc">Drawn as a Hasse diagram. A lattice is a POSET in which every pair has a LUB and a GLB.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Warshall's Algorithm</h3>
+            <div class="ref-formula">W[i][j] ∨= W[i][k] ∧ W[k][j]</div>
+            <p class="ref-desc">Computes the transitive closure in O(n³) by letting each vertex k act as a bridge in turn.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Bijective Mapping</h3>
+            <div class="ref-formula">Injective ∧ Surjective</div>
+            <p class="ref-desc">Every output is hit exactly once, so a unique inverse f⁻¹ exists with f⁻¹ ∘ f = id.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Composition</h3>
+            <div class="ref-formula">(g ∘ f)(x) = g(f(x))</div>
+            <p class="ref-desc">Associative but not commutative. (g ∘ f)⁻¹ = f⁻¹ ∘ g⁻¹ when both are bijective.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Generalized Pigeonhole</h3>
+            <div class="ref-formula">some box ≥ ⌈N / k⌉</div>
+            <p class="ref-desc">N objects in k boxes force at least one box to hold ⌈N/k⌉ objects. Useful for existence proofs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-center">
+        <span class="footer-brand">{ <span class="brand-math">Math</span><span class="brand-verse">Verse</span> }</span>
+        <span class="footer-copy">· Interactive Discrete Mathematics Engine</span>
+      </div>
+      <a href="#top" class="footer-link footer-top-btn">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="unit2.js"></script>
+</body>
+</html>

@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modular Arithmetic — MathVerse</title>
+  <meta name="description" content="Unit 4 of MathVerse: division algorithm, primes and the fundamental theorem of arithmetic, Euclid and extended Euclid, modular clock arithmetic, inverses, Chinese Remainder Theorem, Fermat and Euler theorems, and RSA — all animated.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION BAR ==================== -->
+  <header class="navbar" id="top">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <svg class="brand-logo" width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="11" cy="14" r="7.5" stroke="#ededef" stroke-width="1.5" stroke-opacity="0.85" />
+          <circle cx="17" cy="14" r="7.5" stroke="#8b7cf6" stroke-width="1.5" />
+          <path d="M14,7.13 A7.5,7.5 0 0,1 14,20.87 A7.5,7.5 0 0,1 14,7.13 Z" fill="#8b7cf6" fill-opacity="0.3" stroke="#8b7cf6" stroke-width="1" />
+        </svg>
+        <span class="brand-bracket">{</span>
+        <span class="brand-math">Math</span><span class="brand-verse">Verse</span>
+        <span class="brand-bracket">}</span>
+        <span class="brand-dot"></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#modules" class="nav-link">Modules</a>
+        <a href="index.html#demo" class="nav-link">Demo</a>
+        <a href="index.html#how-it-works" class="nav-link">How It Works</a>
+      </nav>
+
+      <a href="index.html#demo" class="btn btn-ghost btn-sm nav-cta">Launch REPL</a>
+    </div>
+  </header>
+
+  <!-- ==================== TOPIC NAVIGATION ==================== -->
+  <nav class="topic-nav" aria-label="Unit 4 topics">
+    <div class="topic-nav-inner" id="topic-nav">
+      <a class="topic-link" href="#division"><span class="tl-num">4.1</span>Division Algorithm</a>
+      <a class="topic-link" href="#primes"><span class="tl-num">4.2</span>Primes &amp; FTA</a>
+      <a class="topic-link" href="#euclid"><span class="tl-num">4.3</span>Euclid's GCD</a>
+      <a class="topic-link" href="#exteuclid"><span class="tl-num">4.4</span>Extended Euclid</a>
+      <a class="topic-link" href="#clock"><span class="tl-num">4.5</span>Modular Clock</a>
+      <a class="topic-link" href="#inverse"><span class="tl-num">4.6</span>Inverses &amp; Congruences</a>
+      <a class="topic-link" href="#crt"><span class="tl-num">4.7</span>Chinese Remainder</a>
+      <a class="topic-link" href="#fermat"><span class="tl-num">4.8</span>Fermat &amp; Euler</a>
+      <a class="topic-link" href="#rsa"><span class="tl-num">4.9</span>RSA</a>
+      <a class="topic-link" href="#laws"><span class="tl-num">★</span>Key Results</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="subpage-hero">
+      <div class="container">
+        <a href="index.html#modules" class="back-link">← Back to Modules</a>
+        <div class="badge-pill">
+          <span class="status-dot"></span>
+          <span>Module 04 · Unit 4 · Modular Arithmetic</span>
+        </div>
+        <h1 class="subpage-title">Modular Arithmetic</h1>
+        <p class="subpage-desc">
+          The arithmetic of remainders: division, primes, Euclid's algorithm, clocks, inverses, the Chinese Remainder Theorem, Fermat and Euler, and finally RSA encryption. Every step is animated so you can see the numbers move.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 4.1 DIVISION ALGORITHM ==================== -->
+    <section class="concept-section" id="division">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.1 DIVISIBILITY &amp; THE DIVISION ALGORITHM</span>
+          <h2 class="section-title">a = d · q + r</h2>
+          <p class="section-desc">Lay a bar of length a and cut off as many pieces of length d as fit. The number of pieces is the quotient q, and what is left over (always smaller than d) is the remainder r.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Division algorithm</h4>
+              <p>For any integer a and positive integer d, there are <strong>unique</strong> integers q (quotient) and r (remainder) with</p>
+            </div>
+            <div class="formula-box">a = d·q + r, &nbsp;&nbsp; 0 ≤ r &lt; d<br>q = a div d = ⌊a/d⌋ &nbsp;·&nbsp; r = a mod d</div>
+            <div class="theory-block">
+              <h4>Negative numbers</h4>
+              <p>The remainder must still satisfy 0 ≤ r &lt; d: −11 = 3·(−4) + 1, so −11 mod 3 = 1 (not −2).</p>
+            </div>
+            <div class="theory-block">
+              <h4>Divisibility</h4>
+              <p>d | a ("d divides a") means a = d·k for some integer k, i.e. r = 0. Key properties:</p>
+              <ul>
+                <li>a | b and a | c ⇒ a | (b + c)</li>
+                <li>a | b ⇒ a | bc for every integer c</li>
+                <li>a | b and b | c ⇒ a | c (transitive)</li>
+                <li>a | b and a | c ⇒ a | (mb + nc) for all integers m, n</li>
+              </ul>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">division_algorithm.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="dv-a">a</label>
+                <input type="number" id="dv-a" class="terminal-input-sm" value="47" min="0" max="200">
+                <label class="field-label" for="dv-d">d</label>
+                <input type="number" id="dv-d" class="terminal-input-sm" value="9" min="1" max="200">
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="dv-play">▶ Cut into pieces</button>
+              </div>
+              <div class="viz-stage">
+                <svg id="dv-svg" class="viz-svg" viewBox="0 0 460 120" role="img" aria-label="Division bar"></svg>
+              </div>
+              <div class="big-eq" id="dv-eq"></div>
+              <div class="viz-caption" id="dv-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.2 PRIMES & FTA ==================== -->
+    <section class="concept-section" id="primes">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.2 PRIMES &amp; FUNDAMENTAL THEOREM OF ARITHMETIC</span>
+          <h2 class="section-title">Every Number Has a Unique Prime "DNA"</h2>
+          <p class="section-desc">Split a number by its smallest prime factor again and again until only primes are left. Comparing the prime exponents of two numbers gives their gcd and lcm instantly.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Primes</h4>
+              <p>An integer p &gt; 1 is <strong>prime</strong> if its only positive divisors are 1 and p; otherwise it is composite. If n is composite, it has a prime factor ≤ √n, so trial division only needs to go up to √n. There are infinitely many primes (Euclid: if p₁ … pₖ were all of them, p₁p₂…pₖ + 1 would have no prime factor in the list).</p>
+            </div>
+            <div class="theory-block">
+              <h4>Fundamental Theorem of Arithmetic</h4>
+              <p>Every integer n &gt; 1 can be written as a product of primes in exactly <strong>one</strong> way, apart from the order of the factors.</p>
+            </div>
+            <div class="formula-box">n = p₁^e₁ · p₂^e₂ · … · pₖ^eₖ<br>number of divisors τ(n) = (e₁+1)(e₂+1)…(eₖ+1)</div>
+            <div class="theory-block">
+              <h4>gcd and lcm from factorizations</h4>
+              <p>Take the <strong>minimum</strong> exponent of each prime for the gcd and the <strong>maximum</strong> for the lcm. Since min + max = sum of the two exponents:</p>
+            </div>
+            <div class="formula-box">gcd(a, b) · lcm(a, b) = a · b</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">factor_tree.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="ft-n">n (2 – 100000)</label>
+                <input type="number" id="ft-n" class="terminal-input-sm" value="360" min="2" max="100000" style="width:90px">
+                <span class="preset-links">
+                  <button type="button" class="preset-btn" data-n="360">360</button>
+                  <button type="button" class="preset-btn" data-n="1001">1001</button>
+                  <button type="button" class="preset-btn" data-n="4096">4096</button>
+                  <button type="button" class="preset-btn" data-n="97">97</button>
+                </span>
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="ft-play">▶ Grow tree</button>
+              </div>
+              <div class="viz-stage ft-stage">
+                <svg id="ft-svg" class="viz-svg" viewBox="0 0 460 200" role="img" aria-label="Factor tree"></svg>
+              </div>
+              <div class="big-eq" id="ft-eq"></div>
+              <div class="viz-caption" id="ft-caption"></div>
+
+              <div class="sub-viz-title" style="margin-top:6px"><span>// gcd &amp; lcm FROM PRIME EXPONENTS</span></div>
+              <div class="viz-toolbar">
+                <label class="field-label" for="ft-a">a</label>
+                <input type="number" id="ft-a" class="terminal-input-sm" value="84" min="1" max="100000" style="width:80px">
+                <label class="field-label" for="ft-b">b</label>
+                <input type="number" id="ft-b" class="terminal-input-sm" value="90" min="1" max="100000" style="width:80px">
+              </div>
+              <div class="viz-stage">
+                <table class="truth-table" id="ft-table" aria-label="Prime exponents table"></table>
+              </div>
+              <div class="viz-caption" id="ft-gcd-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.3 EUCLID ==================== -->
+    <section class="concept-section" id="euclid">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.3 EUCLIDEAN ALGORITHM</span>
+          <h2 class="section-title">The Remainder Becomes the Next Divisor</h2>
+          <p class="section-desc">Each step divides, keeps the remainder, and shifts left: the old divisor becomes the dividend and the remainder becomes the divisor. Geometrically, it cuts the largest possible squares off a rectangle until a square tiles what is left exactly.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Key lemma</h4>
+              <p>If a = b·q + r, then <strong>gcd(a, b) = gcd(b, r)</strong>. Any common divisor of a and b also divides r = a − bq, and any common divisor of b and r also divides a = bq + r. So the pairs (a, b) and (b, r) share exactly the same common divisors.</p>
+            </div>
+            <div class="formula-box">gcd(a, b) = gcd(b, a mod b), &nbsp; gcd(a, 0) = a</div>
+            <div class="theory-block">
+              <h4>Algorithm</h4>
+              <ol>
+                <li>Divide a by b: a = b·q + r.</li>
+                <li>Replace (a, b) by (b, r).</li>
+                <li>Repeat until the remainder is 0. The last non-zero remainder is the gcd.</li>
+              </ol>
+            </div>
+            <div class="theory-block">
+              <h4>Why the squares picture works</h4>
+              <p>A square tile of side g fits a rectangle a × b exactly when g divides both a and b. Cutting off b × b squares leaves an r × b rectangle with the same common divisors. The last square size, which tiles everything, is the gcd.</p>
+            </div>
+            <div class="example-box"><b>EFFICIENCY · LAMÉ'S THEOREM</b>The number of steps is at most 5 × (number of decimal digits of the smaller number), so the algorithm needs only O(log b) divisions.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">euclid_gcd.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="eu-a">a</label>
+                <input type="number" id="eu-a" class="terminal-input-sm" value="252" min="1" max="99999" style="width:80px">
+                <label class="field-label" for="eu-b">b</label>
+                <input type="number" id="eu-b" class="terminal-input-sm" value="105" min="1" max="99999" style="width:80px">
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="eu-step">Step →</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="eu-play">▶ Play</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="eu-reset">Reset</button>
+              </div>
+              <div class="viz-stage">
+                <table class="eu-table" id="eu-table" aria-label="Euclid steps"></table>
+              </div>
+              <div class="viz-stage">
+                <svg id="eu-svg" class="viz-svg" viewBox="0 0 460 200" role="img" aria-label="Rectangle tiled by squares"></svg>
+              </div>
+              <div class="viz-caption" id="eu-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.4 EXTENDED EUCLID ==================== -->
+    <section class="concept-section" id="exteuclid">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.4 EXTENDED EUCLIDEAN ALGORITHM</span>
+          <h2 class="section-title">Finding x, y with ax + by = gcd(a, b)</h2>
+          <p class="section-desc">Run Euclid forwards, then walk back up: in each line, substitute the earlier remainder and collect terms, until the gcd is written using only a and b.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Bézout's identity</h4>
+              <p>For any integers a, b (not both 0), there are integers x, y with</p>
+            </div>
+            <div class="formula-box">a·x + b·y = gcd(a, b)</div>
+            <div class="theory-block">
+              <h4>Back-substitution method</h4>
+              <ol>
+                <li>Run Euclid and rewrite every step as r = a − q·b.</li>
+                <li>Start from the line whose remainder is the gcd.</li>
+                <li>Replace the smaller number by its own "r = a − q·b" expression from the line above.</li>
+                <li>Collect the coefficients and repeat until only the original a and b remain.</li>
+              </ol>
+            </div>
+            <div class="theory-block">
+              <h4>Tabular method (used by computers)</h4>
+              <p>Keep sᵢ, tᵢ with rᵢ = a·sᵢ + b·tᵢ, starting from (1, 0) and (0, 1). Each new row is the row two above minus q times the row above. The row where r = gcd holds x = s and y = t.</p>
+            </div>
+            <div class="example-box"><b>WHY IT MATTERS</b>If gcd(a, m) = 1, then a·x + m·y = 1, so a·x ≡ 1 (mod m): x is the <strong>modular inverse</strong> of a. This is the key step in solving congruences, CRT and RSA.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">extended_euclid.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="ex-a">a</label>
+                <input type="number" id="ex-a" class="terminal-input-sm" value="240" min="1" max="99999" style="width:80px">
+                <label class="field-label" for="ex-b">b</label>
+                <input type="number" id="ex-b" class="terminal-input-sm" value="46" min="1" max="99999" style="width:80px">
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="ex-play">▶ Back-substitute</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="ex-all">Show all</button>
+              </div>
+              <div class="warshall-grid">
+                <div class="viz-stage">
+                  <div class="sub-viz-title"><span>// FORWARD (Euclid)</span></div>
+                  <div class="ex-lines" id="ex-forward"></div>
+                </div>
+                <div class="viz-stage">
+                  <div class="sub-viz-title"><span>// BACKWARD (substitution)</span></div>
+                  <div class="ex-lines" id="ex-back"></div>
+                </div>
+              </div>
+              <div class="viz-stage">
+                <div class="sub-viz-title"><span>// TABULAR METHOD · rᵢ = a·sᵢ + b·tᵢ</span></div>
+                <table class="truth-table" id="ex-table" aria-label="Extended Euclid table"></table>
+              </div>
+              <div class="info-chips" id="ex-result"></div>
+              <div class="viz-caption" id="ex-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.5 MODULAR CLOCK ==================== -->
+    <section class="concept-section" id="clock">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.5 MODULAR ARITHMETIC &amp; CONGRUENCE</span>
+          <h2 class="section-title">Arithmetic on a Clock</h2>
+          <p class="section-desc">Numbers modulo n live on a circle with n positions. Adding means walking forward, subtracting means walking back, and multiplying means repeated jumps. Every time the pointer passes 0, a whole multiple of n disappears.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Congruence</h4>
+              <p>a ≡ b (mod m) means m | (a − b): a and b leave the <strong>same remainder</strong> when divided by m. On the clock they land on the same position.</p>
+            </div>
+            <div class="formula-box">a ≡ b (mod m) ⇔ m | (a − b) ⇔ a mod m = b mod m</div>
+            <div class="theory-block">
+              <h4>Congruence classes</h4>
+              <p>The class [r] = { …, r − m, r, r + m, r + 2m, … } contains every number that lands on position r. ℤ splits into exactly m classes [0], [1], …, [m − 1] (an equivalence relation from Unit 2!). Turn on "show classes" to see them.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Arithmetic rules</h4>
+              <p>If a ≡ b and c ≡ d (mod m), then a + c ≡ b + d and a·c ≡ b·d (mod m). So you can reduce <strong>before</strong> computing:</p>
+            </div>
+            <div class="formula-box">(a + b) mod m = ((a mod m) + (b mod m)) mod m<br>(a · b) mod m = ((a mod m) · (b mod m)) mod m</div>
+            <div class="example-box"><b>WARNING · DIVISION</b>You cannot always cancel: 2·3 ≡ 2·6 (mod 6) but 3 ≢ 6 (mod 6). Cancelling c is allowed only when gcd(c, m) = 1 (see 4.6).</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">modular_clock.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="mc-a">a</label>
+                <input type="number" id="mc-a" class="terminal-input-sm" value="9" min="0" max="99">
+                <div class="seg" id="mc-op" role="group" aria-label="Operation">
+                  <button type="button" class="seg-btn active" data-op="+">+</button>
+                  <button type="button" class="seg-btn" data-op="-">−</button>
+                  <button type="button" class="seg-btn" data-op="*">×</button>
+                </div>
+                <label class="field-label" for="mc-b">b</label>
+                <input type="number" id="mc-b" class="terminal-input-sm" value="5" min="0" max="99">
+                <label class="field-label" for="mc-n">mod n</label>
+                <input type="number" id="mc-n" class="terminal-input-sm" value="12" min="2" max="24">
+              </div>
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-primary btn-sm" id="mc-play">▶ Animate</button>
+                <button type="button" class="switch-btn" id="mc-classes" aria-label="Show congruence classes"><span>show classes</span><span class="switch-track"></span><span class="switch-val">OFF</span></button>
+              </div>
+              <div class="viz-stage">
+                <svg id="mc-svg" class="viz-svg" viewBox="0 0 400 340" style="max-width:440px;margin:0 auto" role="img" aria-label="Modular clock"></svg>
+              </div>
+              <div class="viz-caption" id="mc-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.6 INVERSES & LINEAR CONGRUENCES ==================== -->
+    <section class="concept-section" id="inverse">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.6 MODULAR INVERSE &amp; LINEAR CONGRUENCES</span>
+          <h2 class="section-title">Where Does the 1 Appear?</h2>
+          <p class="section-desc">In the multiplication table mod n, row a contains a 1 exactly when a has an inverse. Rows that never reach 1 belong to numbers sharing a factor with n.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Modular inverse</h4>
+              <p>ā is an inverse of a modulo m if a·ā ≡ 1 (mod m). It exists <strong>if and only if gcd(a, m) = 1</strong>, and it is unique modulo m. Find it with Extended Euclid: a·x + m·y = 1 ⇒ a·x ≡ 1, so ā = x mod m.</p>
+            </div>
+            <div class="formula-box">3⁻¹ mod 11 = 4 &nbsp;since 3·4 = 12 ≡ 1 (mod 11)</div>
+            <div class="theory-block">
+              <h4>Why some rows never hit 1</h4>
+              <p>If g = gcd(a, m) &gt; 1, then a·x is always a multiple of g, and so is a·x mod m. It can never equal 1. The row only cycles through multiples of g.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Solving a·x ≡ b (mod m)</h4>
+              <ol>
+                <li>Let g = gcd(a, m). If g ∤ b there is <strong>no solution</strong>.</li>
+                <li>Otherwise divide everything by g: a'x ≡ b' (mod m').</li>
+                <li>x₀ = b' · (a')⁻¹ mod m'.</li>
+                <li>There are g solutions mod m: x₀, x₀ + m', …, x₀ + (g−1)m'.</li>
+              </ol>
+            </div>
+            <div class="example-box"><b>WHEN m IS PRIME</b>Every a ≢ 0 has an inverse, so ℤₚ behaves like ordinary fractions: you can divide by anything except 0. That is why primes are used in cryptography.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">modular_inverse.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">CLICK A ROW</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="iv-n">Multiplication table mod n</label>
+                <input type="number" id="iv-n" class="terminal-input-sm" value="12" min="2" max="16">
+                <span class="preset-links">
+                  <button type="button" class="preset-btn" data-n="11">11 (prime)</button>
+                  <button type="button" class="preset-btn" data-n="12">12</button>
+                  <button type="button" class="preset-btn" data-n="15">15</button>
+                </span>
+              </div>
+              <div class="viz-stage">
+                <table class="iv-table" id="iv-table" aria-label="Multiplication table modulo n"></table>
+              </div>
+              <div class="viz-caption" id="iv-caption"></div>
+
+              <div class="sub-viz-title" style="margin-top:6px"><span>// SOLVE a·x ≡ b (mod m)</span></div>
+              <div class="viz-toolbar">
+                <input type="number" id="lc-a" class="terminal-input-sm" value="6" min="1" max="9999" style="width:70px">
+                <span class="field-label">· x ≡</span>
+                <input type="number" id="lc-b" class="terminal-input-sm" value="4" min="0" max="9999" style="width:70px">
+                <span class="field-label">(mod</span>
+                <input type="number" id="lc-m" class="terminal-input-sm" value="10" min="2" max="9999" style="width:70px">
+                <span class="field-label">)</span>
+              </div>
+              <div class="ex-lines lc-out" id="lc-out"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.7 CRT ==================== -->
+    <section class="concept-section" id="crt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.7 CONGRUENCES &amp; CHINESE REMAINDER THEOREM</span>
+          <h2 class="section-title">One Number, Several Remainders</h2>
+          <p class="section-desc">Each congruence marks every m-th number with its own coloured dot. The number that collects every dot is the common solution, and CRT promises exactly one such number below M = m₁m₂m₃.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>The ancient puzzle (Sun Tzu, ~3rd century)</h4>
+              <p>"There are things whose number is unknown. Counted by threes, 2 remain; by fives, 3 remain; by sevens, 2 remain. What is the number?" Answer: <strong>23</strong>.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Chinese Remainder Theorem</h4>
+              <p>If m₁, m₂, …, mₖ are <strong>pairwise coprime</strong>, the system x ≡ aᵢ (mod mᵢ) has a <strong>unique</strong> solution modulo M = m₁m₂…mₖ.</p>
+            </div>
+            <div class="formula-box">Mᵢ = M / mᵢ, &nbsp; yᵢ = Mᵢ⁻¹ mod mᵢ<br>x = Σ aᵢ · Mᵢ · yᵢ &nbsp;(mod M)</div>
+            <div class="theory-block">
+              <h4>Why the formula works</h4>
+              <p>The term aᵢMᵢyᵢ is ≡ aᵢ (mod mᵢ), because Mᵢyᵢ ≡ 1, and ≡ 0 modulo every other mⱼ, because Mᵢ contains mⱼ. Adding the terms satisfies every congruence at once.</p>
+            </div>
+            <div class="example-box"><b>APPLICATION</b>Computers do arithmetic on huge numbers by working with several small moduli in parallel and combining the results with CRT. RSA decryption is sped up the same way.</div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">chinese_remainder.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="crt-inputs">
+                <div class="crt-row" style="--c:#8b7cf6"><span class="crt-dot"></span>x ≡ <input type="number" id="cr-a1" class="terminal-input-sm" value="2" min="0"> (mod <input type="number" id="cr-m1" class="terminal-input-sm" value="3" min="2">)</div>
+                <div class="crt-row" style="--c:#fbbf24"><span class="crt-dot"></span>x ≡ <input type="number" id="cr-a2" class="terminal-input-sm" value="3" min="0"> (mod <input type="number" id="cr-m2" class="terminal-input-sm" value="5" min="2">)</div>
+                <div class="crt-row" style="--c:#60a5fa"><span class="crt-dot"></span>x ≡ <input type="number" id="cr-a3" class="terminal-input-sm" value="2" min="0"> (mod <input type="number" id="cr-m3" class="terminal-input-sm" value="7" min="2">)
+                  <button type="button" class="switch-btn on" id="cr-use3" aria-label="Use third congruence"><span>use</span><span class="switch-track"></span><span class="switch-val">ON</span></button>
+                </div>
+              </div>
+              <div class="viz-toolbar">
+                <button type="button" class="btn btn-primary btn-sm" id="cr-play">▶ Mark solutions</button>
+                <span class="preset-links">
+                  <button type="button" class="preset-btn" data-p="sun">Sun Tzu (23)</button>
+                  <button type="button" class="preset-btn" data-p="two">Two congruences</button>
+                  <button type="button" class="preset-btn" data-p="bad">Not coprime</button>
+                </span>
+              </div>
+              <div class="expr-error" id="cr-error"></div>
+              <div class="viz-stage">
+                <div class="crt-grid" id="cr-grid"></div>
+              </div>
+              <div class="viz-stage">
+                <table class="truth-table" id="cr-table" aria-label="CRT construction"></table>
+              </div>
+              <div class="viz-caption" id="cr-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.8 FERMAT & EULER ==================== -->
+    <section class="concept-section" id="fermat">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.8 FERMAT'S LITTLE THEOREM &amp; EULER'S THEOREM</span>
+          <h2 class="section-title">Huge Powers, Tiny Remainders</h2>
+          <p class="section-desc">Keep multiplying by a and reducing mod n: the remainders fall into a repeating cycle that returns to 1. Because of that cycle, even a¹⁰⁰⁰⁰⁰⁰ can be reduced by hand.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Fermat's little theorem</h4>
+              <p>If p is prime and p ∤ a, then</p>
+            </div>
+            <div class="formula-box">a^(p−1) ≡ 1 (mod p) &nbsp;&nbsp;and&nbsp;&nbsp; a^p ≡ a (mod p) for every a</div>
+            <div class="theory-block">
+              <h4>Euler's theorem (generalisation)</h4>
+              <p>If gcd(a, n) = 1, then a^φ(n) ≡ 1 (mod n), where φ(n) counts the numbers in 1…n that are coprime to n. For a prime p, φ(p) = p − 1, which gives back Fermat's theorem.</p>
+            </div>
+            <div class="formula-box">a^φ(n) ≡ 1 (mod n) &nbsp;·&nbsp; φ(n) = n · Π(1 − 1/p)</div>
+            <div class="theory-block">
+              <h4>Reducing big exponents</h4>
+              <p>Write E = φ(n)·k + r. Then a^E = (a^φ(n))^k · a^r ≡ 1^k · a^r ≡ a^r (mod n). Only E mod φ(n) matters.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Fast modular exponentiation</h4>
+              <p>Square repeatedly: a, a², a⁴, a⁸, … (mod n). Then multiply the squares matching the 1-bits of E. a^E takes only about log₂E multiplications, which is how computers handle RSA's 600-digit exponents.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">fermat_euler.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">ANIMATED</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="fe-a">a</label>
+                <input type="number" id="fe-a" class="terminal-input-sm" value="3" min="1" max="999">
+                <label class="field-label" for="fe-n">n</label>
+                <input type="number" id="fe-n" class="terminal-input-sm" value="7" min="2" max="999">
+                <label class="field-label" for="fe-e">big exponent E</label>
+                <input type="text" id="fe-e" class="terminal-input-sm" value="100" style="width:150px" autocomplete="off" spellcheck="false">
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="fe-play">▶ Multiply repeatedly</button>
+              </div>
+              <span class="preset-links">
+                <span>Try:</span>
+                <button type="button" class="preset-btn" data-p="3,7,100">3¹⁰⁰ mod 7</button>
+                <button type="button" class="preset-btn" data-p="2,13,1000000">2¹⁰⁰⁰⁰⁰⁰ mod 13</button>
+                <button type="button" class="preset-btn" data-p="7,10,222">7²²² mod 10 (Euler)</button>
+                <button type="button" class="preset-btn" data-p="4,6,50">4⁵⁰ mod 6 (gcd ≠ 1)</button>
+              </span>
+              <div class="viz-stage">
+                <div class="fe-strip" id="fe-strip"></div>
+              </div>
+              <div class="ex-lines" id="fe-reduce"></div>
+              <div class="viz-stage">
+                <div class="sub-viz-title"><span>// FAST EXPONENTIATION (repeated squaring)</span></div>
+                <table class="truth-table" id="fe-fast" aria-label="Fast exponentiation table"></table>
+              </div>
+              <div class="viz-caption" id="fe-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.9 RSA ==================== -->
+    <section class="concept-section" id="rsa">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// 4.9 APPLICATION · RSA ENCRYPTION</span>
+          <h2 class="section-title">Everything Together: RSA</h2>
+          <p class="section-desc">Primes, φ(n), Extended Euclid and fast modular powers combine into the public-key system that protects internet traffic. Pick two primes and a message, and watch it get encrypted and decrypted.</p>
+        </div>
+
+        <div class="concept-grid">
+          <aside class="theory-panel">
+            <div class="theory-block">
+              <h4>Key generation</h4>
+              <ol>
+                <li>Choose two distinct primes p, q and compute n = p·q.</li>
+                <li>φ(n) = (p − 1)(q − 1).</li>
+                <li>Choose e with gcd(e, φ(n)) = 1. The <strong>public key</strong> is (e, n).</li>
+                <li>Compute d = e⁻¹ mod φ(n) with Extended Euclid. The <strong>private key</strong> is (d, n).</li>
+              </ol>
+            </div>
+            <div class="formula-box">encrypt: c = mᵉ mod n<br>decrypt: m = cᵈ mod n</div>
+            <div class="theory-block">
+              <h4>Why decryption works</h4>
+              <p>e·d = 1 + k·φ(n), so c^d = m^(ed) = m · (m^φ(n))^k ≡ m · 1^k = m (mod n) by Euler's theorem.</p>
+            </div>
+            <div class="theory-block">
+              <h4>Why it is secure</h4>
+              <p>Anyone can encrypt with (e, n). To find d you need φ(n), which requires factoring n into p and q. With 300-digit primes, no known method can do that in a realistic time.</p>
+            </div>
+          </aside>
+
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots"><span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span></div>
+              <div class="terminal-title"><span class="terminal-filename">rsa_demo.viz</span></div>
+              <div class="terminal-status"><span class="status-indicator"></span><span class="status-label">LIVE</span></div>
+            </div>
+            <div class="viz-body">
+              <div class="viz-toolbar">
+                <label class="field-label" for="rs-p">p</label>
+                <select id="rs-p" class="terminal-select"></select>
+                <label class="field-label" for="rs-q">q</label>
+                <select id="rs-q" class="terminal-select"></select>
+                <label class="field-label" for="rs-e">e</label>
+                <input type="number" id="rs-e" class="terminal-input-sm" value="7" min="3" max="9999">
+                <label class="field-label" for="rs-msg">message</label>
+                <input type="text" id="rs-msg" class="terminal-input" value="HELLO" maxlength="12" style="max-width:140px" autocomplete="off" spellcheck="false">
+                <span class="spacer"></span>
+                <button type="button" class="btn btn-primary btn-sm" id="rs-play">▶ Encrypt &amp; decrypt</button>
+              </div>
+              <div class="ex-lines" id="rs-keys"></div>
+              <div class="info-chips" id="rs-chips"></div>
+              <div class="viz-stage">
+                <table class="truth-table rs-table" id="rs-table" aria-label="RSA encryption table"></table>
+              </div>
+              <div class="viz-caption" id="rs-caption"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEY RESULTS ==================== -->
+    <section class="ref-section" id="laws">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">// NUMBER THEORY TOOLKIT</span>
+          <h2 class="section-title">Unit 4 Key Results</h2>
+          <p class="section-desc">The theorems used most often in modular arithmetic problems.</p>
+        </div>
+
+        <div class="ref-grid">
+          <div class="ref-card">
+            <h3 class="ref-title">Euclid's Lemma</h3>
+            <div class="ref-formula">gcd(a, b) = gcd(b, a mod b)</div>
+            <p class="ref-desc">Repeat until the remainder is 0. The last non-zero remainder is the gcd. Takes O(log b) steps.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Bézout's Identity</h3>
+            <div class="ref-formula">a·x + b·y = gcd(a, b)</div>
+            <p class="ref-desc">x and y come from Extended Euclid. If the gcd is 1, x is the inverse of a mod b.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Fundamental Theorem</h3>
+            <div class="ref-formula">n = p₁^e₁ · … · pₖ^eₖ (unique)</div>
+            <p class="ref-desc">gcd uses the minimum exponents, lcm the maximum. gcd · lcm = a · b.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Chinese Remainder Theorem</h3>
+            <div class="ref-formula">x = Σ aᵢMᵢyᵢ mod M</div>
+            <p class="ref-desc">For pairwise coprime moduli the system has exactly one solution modulo M = Π mᵢ.</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">Fermat &amp; Euler</h3>
+            <div class="ref-formula">a^(p−1) ≡ 1 · a^φ(n) ≡ 1</div>
+            <p class="ref-desc">Valid when p ∤ a (Fermat) or gcd(a, n) = 1 (Euler). Reduce exponents modulo φ(n).</p>
+          </div>
+          <div class="ref-card">
+            <h3 class="ref-title">RSA</h3>
+            <div class="ref-formula">c = mᵉ mod n · m = cᵈ mod n</div>
+            <p class="ref-desc">Here e·d ≡ 1 (mod φ(n)). Security rests on how hard it is to factor n = pq.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-center">
+        <span class="footer-brand">{ <span class="brand-math">Math</span><span class="brand-verse">Verse</span> }</span>
+        <span class="footer-copy">· Interactive Discrete Mathematics Engine</span>
+      </div>
+      <a href="#top" class="footer-link footer-top-btn">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="unit4.js"></script>
+</body>
+</html>
